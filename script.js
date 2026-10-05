@@ -851,7 +851,7 @@ const apps = {
   ],
 
   resume: [
-    "ElMoufaddal__Resume.pdf",
+    "ElMoufaddal-Maadi___Resume.pdf",
     "📄",
     () => `
       <div class="resume-card-wrap">
@@ -876,12 +876,12 @@ const apps = {
 
         <!-- Two Action Buttons -->
         <div class="resume-card-actions">
-          <a href="assets/ElMoufaddal_Maadi_CV.pdf" target="_blank" class="resume-card-btn resume-card-btn-primary">
+          <a href="assets/ElMoufaddal-Maadi___Resume.pdf" target="_blank" class="resume-card-btn resume-card-btn-primary">
             <span class="btn-icon">📄</span>
             <span>${t("Open Resume in New Tab", "Ouvrir le CV dans un nouvel onglet")}</span>
             <span class="btn-arrow">↗</span>
           </a>
-          <a href="assets/ElMoufaddal_Maadi_CV.pdf" download="El_Moufaddal_Maadi_CV.pdf" class="resume-card-btn resume-card-btn-download">
+          <a href="assets/ElMoufaddal-Maadi___Resume.pdf" download="ElMoufaddal-Maadi___Resume.pdf" class="resume-card-btn resume-card-btn-download">
             <span class="btn-icon">💾</span>
             <span>${t("Download PDF", "Télécharger PDF")}</span>
           </a>
