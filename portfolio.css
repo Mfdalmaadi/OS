@@ -7,26 +7,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --win-accent: #0078d4;
-  --win-accent-light: #38bdf8;
-  --win-accent-hover: #0063b1;
-  --win-bg-acrylic: rgba(18, 22, 32, 0.88);
-  --win-bg-solid: #121620;
-  --win-bg-card: rgba(255, 255, 255, 0.05);
-  --win-bg-card-hover: rgba(255, 255, 255, 0.09);
-  --win-border: rgba(255, 255, 255, 0.12);
-  --win-border-subtle: rgba(255, 255, 255, 0.07);
-  --win-text: #ffffff;
+  --win-accent: #38bdf8;
+  --win-accent-light: #7dd3fc;
+  --win-accent-hover: #0284c7;
+  --win-bg-acrylic: rgba(10, 14, 23, 0.94);
+  --win-bg-solid: #090d16;
+  --win-bg-card: rgba(255, 255, 255, 0.035);
+  --win-bg-card-hover: rgba(56, 189, 248, 0.08);
+  --win-border: rgba(255, 255, 255, 0.09);
+  --win-border-subtle: rgba(255, 255, 255, 0.05);
+  --win-text: #f8fafc;
   --win-text-sub: #cbd5e1;
-  --win-text-muted: #94a3b8;
-  --win-taskbar-bg: rgba(12, 16, 24, 0.88);
-  --win-taskbar-border: rgba(255, 255, 255, 0.1);
-  --win-radius-sm: 4px;
-  --win-radius-md: 8px;
-  --win-radius-lg: 12px;
-  --win-radius-xl: 16px;
-  --win-shadow-flyout: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --win-shadow-window: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --win-text-muted: #64748b;
+  --win-taskbar-bg: rgba(7, 10, 18, 0.94);
+  --win-taskbar-border: rgba(255, 255, 255, 0.07);
+  --win-radius-sm: 6px;
+  --win-radius-md: 10px;
+  --win-radius-lg: 14px;
+  --win-radius-xl: 18px;
+  --win-shadow-flyout: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --win-shadow-window: 0 28px 70px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 35px rgba(56, 189, 248, 0.05);
 }
 
 body.theme-light {
@@ -138,7 +138,7 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   opacity: 0.88;
-  filter: contrast(1.2) brightness(0.9) saturate(0.85);
+  filter: contrast(1.25) brightness(0.78) saturate(0.8); opacity: 0.75;
   pointer-events: none;
 }
 
@@ -146,7 +146,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(ellipse at 68% 40%, rgba(4, 6, 10, 0.1) 0%, rgba(4, 6, 10, 0.45) 45%, rgba(2, 3, 6, 0.88) 100%);
+  background: radial-gradient(ellipse at 68% 40%, rgba(4, 7, 14, 0.2) 0%, rgba(5, 8, 16, 0.6) 45%, rgba(3, 5, 10, 0.94) 100%);
   pointer-events: none;
 }
 
@@ -178,7 +178,7 @@ body {
   top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3515,3 +3515,674 @@ body.phone-mode .projects-cards-grid {
 }
 
 
+
+/* ============================================================
+   PREMIUM DESIGN UPGRADES — Case Study Pages & Button Fixes
+   ============================================================ */
+
+/* --- Case Study Body Layout --- */
+.case-study-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.case-block {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color 0.2s;
+}
+
+.case-block:hover {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.case-block-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.case-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.case-list li {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+}
+
+.case-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: #38bdf8;
+  font-size: 11px;
+  top: 2px;
+}
+
+/* --- Premium project card "see more" button enhancements --- */
+.btn-project-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  user-select: none;
+}
+
+.btn-project-action:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+.btn-project-action:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.btn-primary-action {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+
+.btn-primary-action:hover {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  border-color: rgba(56, 189, 248, 0.8) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45) !important;
+}
+
+/* --- Premium project card upgrades --- */
+.project-card-modern {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.project-card-modern:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.15);
+  transform: translateY(-2px);
+}
+
+/* --- Premium deployed badge --- */
+.tech-pill[style*="background"], .tech-pill {
+  user-select: none;
+}
+
+/* deployed pill special color */
+.project-tags-row .tech-pill:last-child:not([class*="tech-pill tech-pill"]) {
+  /* Intentionally left for natural cascade */
+}
+
+/* --- Fix project-card-actions button layout --- */
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+/* --- Premium window inner scrollbar --- */
+.window .content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.window .content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.window .content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.window .content::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* --- Premium window titlebar --- */
+.window .bar {
+  background: rgba(10, 14, 22, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* --- Premium section header --- */
+.section-header {
+  position: relative;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  border-radius: 2px;
+}
+
+/* --- Make about-single-paragraph-box more premium --- */
+.about-single-paragraph-box {
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-left: 3px solid #38bdf8;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+
+.about-single-paragraph-box p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+/* --- Deployed badge pill premium style --- */
+.tech-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: all 0.15s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tech-pill:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+}
+
+/* Deployed pill */
+.project-tags-row .tech-pill:has-text("🚀") {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+/* --- Case study window size hint --- */
+.window[data-name^="detail_"] {
+  min-width: 540px;
+  min-height: 420px;
+}
+
+/* --- Global .btn-open-draft fix (contact) --- */
+.btn-open-draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+  margin-top: 8px;
+}
+
+.btn-open-draft:hover {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5);
+}
+
+/* --- Contact channel card fix --- */
+.btn-mini-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn-mini-action:hover {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   PREMIUM NOIR & SAPPHIRE ACCENT THEME ENHANCEMENTS
+   ============================================================ */
+
+:root {
+  --win-accent: #38bdf8;
+  --win-accent-light: #7dd3fc;
+  --win-accent-hover: #0284c7;
+  --win-bg-acrylic: rgba(10, 14, 23, 0.92);
+  --win-bg-solid: #090d16;
+  --win-bg-card: rgba(255, 255, 255, 0.035);
+  --win-bg-card-hover: rgba(56, 189, 248, 0.08);
+  --win-border: rgba(255, 255, 255, 0.08);
+  --win-border-subtle: rgba(255, 255, 255, 0.05);
+  --win-text: #f8fafc;
+  --win-text-sub: #cbd5e1;
+  --win-text-muted: #64748b;
+  --win-taskbar-bg: rgba(8, 11, 18, 0.94);
+  --win-taskbar-border: rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle glow around active windows */
+.window {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 30px rgba(56, 189, 248, 0.06) !important;
+  border-radius: 12px !important;
+  background: rgba(10, 14, 23, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Static Tray Indicators styling */
+.tray-static-indicators {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  color: #94a3b8;
+  user-select: none;
+}
+
+.tray-static-indicators .tray-item {
+  opacity: 0.85;
+}
+
+/* ============================================================
+   MULTI-PALETTE PREMIUM DARK THEMES
+   All themes are dark, luxurious, and PRESERVE THE WALLPAPER UNTOUCHED.
+   Wallpaper is crisp, clear, and visible with zero hue shifts.
+   ============================================================ */
+
+/* GLOBAL WALLPAPER: Always consistent, crisp, visible, untouched by theme switches */
+.rust-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('assets/rust-bg.jpg') !important;
+  background-position: center 30% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  opacity: 0.94 !important;
+  filter: contrast(1.15) brightness(0.96) saturate(0.95) !important;
+  pointer-events: none !important;
+}
+
+.rust-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 65% 40%, rgba(4, 7, 14, 0.08) 0%, rgba(5, 8, 16, 0.35) 45%, rgba(3, 5, 10, 0.78) 100%) !important;
+  pointer-events: none !important;
+}
+
+/* 1. Theme Noir (Default Dark Obsidian + Sapphire Cyan Accent) */
+body.theme-noir, body.theme-dark, body:not([class*="theme-"]) {
+  --win-accent: #38bdf8;
+  --win-accent-light: #7dd3fc;
+  --win-accent-hover: #0284c7;
+  --win-bg-acrylic: rgba(10, 14, 23, 0.88);
+  --win-bg-solid: #090d16;
+  --win-bg-card: rgba(255, 255, 255, 0.04);
+  --win-bg-card-hover: rgba(56, 189, 248, 0.09);
+  --win-border: rgba(255, 255, 255, 0.1);
+  --win-border-subtle: rgba(255, 255, 255, 0.06);
+  --win-text: #f8fafc;
+  --win-text-sub: #cbd5e1;
+  --win-text-muted: #94a3b8;
+  --win-taskbar-bg: rgba(8, 11, 18, 0.92);
+  --win-taskbar-border: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-noir .last-name,
+body.theme-dark .last-name,
+body:not([class*="theme-"]) .last-name {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.theme-noir .primary-hero-btn,
+body.theme-dark .primary-hero-btn,
+body:not([class*="theme-"]) .primary-hero-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+/* 2. Theme Blue (Midnight Cobalt + Deep Electric Blue) */
+body.theme-blue {
+  --win-accent: #3b82f6;
+  --win-accent-light: #93c5fd;
+  --win-accent-hover: #1d4ed8;
+  --win-bg-acrylic: rgba(8, 16, 32, 0.89);
+  --win-bg-solid: #060e1d;
+  --win-bg-card: rgba(59, 130, 246, 0.05);
+  --win-bg-card-hover: rgba(59, 130, 246, 0.12);
+  --win-border: rgba(96, 165, 250, 0.16);
+  --win-border-subtle: rgba(96, 165, 250, 0.08);
+  --win-text: #f0f9ff;
+  --win-text-sub: #bae6fd;
+  --win-text-muted: #7dd3fc;
+  --win-taskbar-bg: rgba(6, 13, 27, 0.93);
+  --win-taskbar-border: rgba(96, 165, 250, 0.14);
+}
+
+body.theme-blue .last-name {
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.theme-blue .primary-hero-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border-color: rgba(96, 165, 250, 0.6) !important;
+}
+
+body.theme-blue .win-logo-grid i {
+  background: #3b82f6 !important;
+}
+
+/* 3. Theme Purple (Dark Velvet + Royal Amethyst Neon) */
+body.theme-purple {
+  --win-accent: #a855f7;
+  --win-accent-light: #d8b4fe;
+  --win-accent-hover: #7e22ce;
+  --win-bg-acrylic: rgba(18, 10, 28, 0.89);
+  --win-bg-solid: #11061b;
+  --win-bg-card: rgba(168, 85, 247, 0.05);
+  --win-bg-card-hover: rgba(168, 85, 247, 0.12);
+  --win-border: rgba(192, 132, 252, 0.16);
+  --win-border-subtle: rgba(192, 132, 252, 0.08);
+  --win-text: #faf5ff;
+  --win-text-sub: #e9d5ff;
+  --win-text-muted: #c084fc;
+  --win-taskbar-bg: rgba(14, 7, 22, 0.93);
+  --win-taskbar-border: rgba(192, 132, 252, 0.14);
+}
+
+body.theme-purple .last-name {
+  background: linear-gradient(135deg, #c084fc 0%, #ec4899 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.theme-purple .primary-hero-btn {
+  background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%) !important;
+  border-color: rgba(192, 132, 252, 0.6) !important;
+}
+
+body.theme-purple .win-logo-grid i {
+  background: #a855f7 !important;
+}
+
+/* 4. Theme Emerald (Deep Emerald Forest Cyber) */
+body.theme-emerald {
+  --win-accent: #10b981;
+  --win-accent-light: #6ee7b7;
+  --win-accent-hover: #047857;
+  --win-bg-acrylic: rgba(8, 22, 16, 0.89);
+  --win-bg-solid: #05140e;
+  --win-bg-card: rgba(16, 185, 129, 0.05);
+  --win-bg-card-hover: rgba(16, 185, 129, 0.12);
+  --win-border: rgba(52, 211, 153, 0.16);
+  --win-border-subtle: rgba(52, 211, 153, 0.08);
+  --win-text: #ecfdf5;
+  --win-text-sub: #a7f3d0;
+  --win-text-muted: #6ee7b7;
+  --win-taskbar-bg: rgba(6, 18, 13, 0.93);
+  --win-taskbar-border: rgba(52, 211, 153, 0.14);
+}
+
+body.theme-emerald .last-name {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.theme-emerald .primary-hero-btn {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  border-color: rgba(52, 211, 153, 0.6) !important;
+}
+
+body.theme-emerald .win-logo-grid i {
+  background: #10b981 !important;
+}
+
+/* 5. Theme Amber (Smoked Amber Warm Dark Gold) */
+body.theme-amber {
+  --win-accent: #f59e0b;
+  --win-accent-light: #fcd34d;
+  --win-accent-hover: #b45309;
+  --win-bg-acrylic: rgba(22, 15, 8, 0.89);
+  --win-bg-solid: #150e06;
+  --win-bg-card: rgba(245, 158, 11, 0.05);
+  --win-bg-card-hover: rgba(245, 158, 11, 0.12);
+  --win-border: rgba(251, 191, 36, 0.16);
+  --win-border-subtle: rgba(251, 191, 36, 0.08);
+  --win-text: #fffbeb;
+  --win-text-sub: #fde68a;
+  --win-text-muted: #fbbf24;
+  --win-taskbar-bg: rgba(18, 12, 6, 0.93);
+  --win-taskbar-border: rgba(251, 191, 36, 0.14);
+}
+
+body.theme-amber .last-name {
+  background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.theme-amber .primary-hero-btn {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+  border-color: rgba(251, 191, 36, 0.6) !important;
+}
+
+body.theme-amber .win-logo-grid i {
+  background: #f59e0b !important;
+}
+
+/* ============================================================
+   THEME PALETTE DROPDOWN UI
+   ============================================================ */
+
+.theme-palette-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.theme-palette-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--win-accent);
+  box-shadow: 0 0 8px var(--win-accent);
+  display: inline-block;
+}
+
+.theme-palette-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: 230px;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: var(--win-bg-acrylic);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--win-border);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99999;
+  animation: fadeInUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-palette-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.theme-palette-menu::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+}
+
+.theme-palette-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.theme-palette-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--win-accent);
+}
+
+.theme-palette-menu.open {
+  display: flex;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.theme-palette-item:hover {
+  background: var(--win-bg-card-hover);
+}
+
+.theme-palette-item.active {
+  background: var(--win-bg-card-hover);
+  outline: 1px solid var(--win-accent);
+}
+
+.palette-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.swatch-noir {
+  background: linear-gradient(135deg, #090d16 50%, #38bdf8 100%);
+}
+
+.swatch-blue {
+  background: linear-gradient(135deg, #060e1d 50%, #3b82f6 100%);
+}
+
+.swatch-purple {
+  background: linear-gradient(135deg, #11061b 50%, #a855f7 100%);
+}
+
+.swatch-emerald {
+  background: linear-gradient(135deg, #05140e 50%, #10b981 100%);
+}
+
+.swatch-amber {
+  background: linear-gradient(135deg, #150e06 50%, #f59e0b 100%);
+}
+
+.palette-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.palette-label b {
+  font-size: 12px;
+  color: var(--win-text);
+  font-weight: 600;
+}
+
+.palette-label small {
+  font-size: 10px;
+  color: var(--win-text-muted);
+}

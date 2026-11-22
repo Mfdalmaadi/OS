@@ -93,6 +93,51 @@
           <span>📄</span> <span id="hero-cv-text">Resume (PDF)</span>
         </button>
         <button id="lang" class="hero-btn lang-toggle" title="Toggle English / Français">FR</button>
+        <!-- Premium Theme Palette Switcher -->
+        <div class="theme-palette-wrapper" id="theme-palette-wrapper">
+          <button class="hero-btn theme-palette-trigger" id="btn-theme-switcher" onclick="toggleThemeDropdown(event)" title="Choose Theme / Changer de Thème">
+            <span class="theme-dot current-theme-dot"></span>
+            <span id="theme-btn-label">Theme</span>
+            <span style="font-size:10px; opacity:0.7;">▼</span>
+          </button>
+          <div class="theme-palette-menu" id="theme-palette-menu">
+            <div class="theme-palette-item active" onclick="setPortfolioTheme('theme-noir', this)">
+              <span class="palette-swatch swatch-noir"></span>
+              <div class="palette-label">
+                <b>Obsidian Noir</b>
+                <small>Deep Cyan Glow (Default)</small>
+              </div>
+            </div>
+            <div class="theme-palette-item" onclick="setPortfolioTheme('theme-blue', this)">
+              <span class="palette-swatch swatch-blue"></span>
+              <div class="palette-label">
+                <b>Midnight Cobalt</b>
+                <small>Deep Sapphire Blue</small>
+              </div>
+            </div>
+            <div class="theme-palette-item" onclick="setPortfolioTheme('theme-purple', this)">
+              <span class="palette-swatch swatch-purple"></span>
+              <div class="palette-label">
+                <b>Dark Velvet</b>
+                <small>Deep Royal Violet</small>
+              </div>
+            </div>
+            <div class="theme-palette-item" onclick="setPortfolioTheme('theme-emerald', this)">
+              <span class="palette-swatch swatch-emerald"></span>
+              <div class="palette-label">
+                <b>Deep Emerald</b>
+                <small>Forest Cyberpunk Green</small>
+              </div>
+            </div>
+            <div class="theme-palette-item" onclick="setPortfolioTheme('theme-amber', this)">
+              <span class="palette-swatch swatch-amber"></span>
+              <div class="palette-label">
+                <b>Smoked Amber</b>
+                <small>Dark Bronze Warm Glow</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -466,31 +511,19 @@
         </button>
       </div>
 
-      <!-- Right System Tray -->
+      <!-- Right System Tray (Clean, Static Status Indicator) -->
       <div class="taskbar-system-tray">
-        <button class="tray-btn chevron-btn" title="Hidden icons">^</button>
-
-        <!-- Quick Settings Cluster (Wi-Fi, Volume, Battery) -->
-        <div class="tray-cluster-btn" id="btn-quick-settings" onclick="toggleQuickSettings(event)" title="Network, Sound, Battery">
+        <div class="tray-static-indicators" title="System Online • Connected • 100% Battery">
           <span class="tray-item">📶</span>
           <span class="tray-item">🔊</span>
           <span class="tray-item">🔋</span>
         </div>
 
-        <!-- Language Switcher -->
-        <button class="tray-btn lang-pill" id="tray-lang" onclick="toggleLanguage()" title="Toggle Language (EN / FR)">ENG</button>
-
-        <!-- Time & Date Cluster -->
-        <div class="tray-clock-cluster" id="btn-clock" onclick="toggleCalendar(event)" title="Date and Time">
-          <div class="clock-time" id="clock-time">22:30</div>
-          <div class="clock-date" id="clock-date">08/09/2026</div>
+        <!-- Clean Static Clock -->
+        <div class="tray-clock-cluster" id="btn-clock" title="Tangier, Morocco Time">
+          <div class="clock-time" id="clock-time">17:20</div>
+          <div class="clock-date" id="clock-date">22/11/2026</div>
         </div>
-
-        <!-- Notification Center Bell -->
-        <button class="tray-btn bell-btn" id="btn-bell" onclick="toggleCalendar(event)" title="Notification Center">
-          <span>🔔</span>
-          <span class="notif-count-badge">1</span>
-        </button>
 
         <!-- Show Desktop Sliver -->
         <div class="show-desktop-sliver" id="show-desktop-btn" onclick="toggleShowDesktop()" title="Show Desktop"></div>

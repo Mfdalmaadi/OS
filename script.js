@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    WINDOWS 11 PORTFOLIO OS — COMPLETE SCRIPT ENGINE
    El Moufaddal Maadi | Full-Stack Developer & Automation
    ============================================================ */
@@ -6,6 +6,14 @@
 let fr = false;
 let zIndexCounter = 100;
 let windowOffset = 0;
+
+// Project detail modal opener
+function openProjectDetail(projectKey) {
+  const detailApp = 'detail_' + projectKey;
+  if (apps[detailApp]) {
+    openApp(detailApp);
+  }
+}
 
 // Translation helper: English (a) / French (b)
 const t = (a, b) => (fr ? b : a);
@@ -165,10 +173,28 @@ const apps = {
 
           <!-- SINGLE PRO PARAGRAPH DIRECTLY FROM CV -->
           <div class="about-single-paragraph-box">
-            <p>
+            <p style="margin-bottom: 10px;">
               ${t(
-                "Results-driven Full-Stack Developer holding a degree in Computer Engineering (HIGH-TECH Rabat) and a Specialized Web Full-Stack diploma (OFPPT NTIC Tangier). Proficient in React, Laravel, Node.js, MySQL, and Python, with core competencies in REST APIs, databases, and OOP. Backed by production experience at Web Media Networks automating email infrastructure and resolving deliverability challenges, I engineer modern, scalable web applications and seek to contribute to high-impact software engineering teams.",
-                "Développeur Full-Stack diplômé en génie informatique (HIGH-TECH Rabat) et en développement Web Full-Stack (OFPPT NTIC Tanger). Maîtrise de React, Laravel, Node.js, MySQL et Python, avec des compétences éprouvées en API REST, bases de données et POO. Fort d'une solide expérience chez Web Media Networks en automatisation d'infrastructure email et analyse de délivrabilité, je souhaite intégrer une équipe moderne où je pourrai concevoir des solutions performantes, apprendre rapidement et évoluer professionnellement.",
+                "I'm El Moufaddal Maadi, a Full Stack Developer from Tangier, Morocco, with a background in Computer Engineering and Web Development.",
+                "Je suis El Moufaddal Maadi, Développeur Full Stack basé à Tanger, Maroc, avec une formation en Génie Informatique et Développement Web."
+              )}
+            </p>
+            <p style="margin-bottom: 10px;">
+              ${t(
+                "My academic journey includes a Specialized Technician diploma in Digital Development – Web Full Stack from OFPPT, followed by a Licence in Engineering Sciences, specializing in Computer Engineering, from HIGH-TECH in Rabat.",
+                "Mon parcours académique comprend un diplôme de Technicien Spécialisé en Développement Digital – Web Full Stack de l'OFPPT, suivi d'une Licence en Sciences de l'Ingénieur, spécialité Génie Informatique, à HIGH-TECH Rabat."
+              )}
+            </p>
+            <p style="margin-bottom: 10px;">
+              ${t(
+                "I started building my experience through web development, working with technologies such as React, Laravel, Node.js, and Python. Since then, I've also gained professional experience in technical automation and infrastructure at Web Media Networks, where I worked on data processing, workflow automation, email systems, and technical troubleshooting.",
+                "J'ai commencé à développer mon expérience à travers le développement web, avec des technologies comme React, Laravel, Node.js et Python. J'ai ensuite acquis une solide expérience professionnelle en automatisation technique et infrastructure chez Web Media Networks, travaillant sur le traitement de données, l'automatisation de workflows, les systèmes email et la résolution d'incidents techniques."
+              )}
+            </p>
+            <p style="margin-bottom: 0;">
+              ${t(
+                "Alongside my professional experience, I've worked on projects ranging from full-stack platforms and REST APIs to applications integrating machine learning. I value clean implementation, understanding how systems work, and continuously improving my approach to software development.",
+                "En parallèle de mon expérience professionnelle, j'ai conçu des projets allant de plateformes full-stack et d'APIs REST jusqu'à des applications intégrant l'apprentissage automatique. J'accorde une grande importance à l'élégance du code, à la compréhension approfondie du fonctionnement des systèmes et à l'amélioration continue de ma pratique de l'ingénierie logicielle."
               )}
             </p>
           </div>
@@ -179,7 +205,7 @@ const apps = {
             <span class="about-meta-tag" onclick="copyText('maadimfdal@gmail.com', 'Email')" style="cursor:pointer;">✉ maadimfdal@gmail.com</span>
             <a href="tel:+212631361235" class="about-meta-tag">☎ +212 631 361 235</a>
             <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="about-meta-tag">🐙 GitHub</a>
-            <a href="https://www.linkedin.com/in/el-moufaddal-maadi/" target="_blank" rel="noreferrer" class="about-meta-tag">💼 LinkedIn</a>
+            <a href="https://www.linkedin.com/in/el-moufaddal-maadi-79113431b/" target="_blank" rel="noreferrer" class="about-meta-tag">💼 LinkedIn</a>
           </div>
         </div>
       </div>
@@ -243,8 +269,8 @@ const apps = {
           ${t("Filter:", "Filtrer :")}
         </span>
         <div class="project-filter-buttons">
-          <button class="filter-btn active" onclick="filterProjects('all', this)">${t("All (5)", "Tous (5)")}</button>
-          <button class="filter-btn" onclick="filterProjects('resume', this)">${t("On My Resume (2)", "Sur le CV (2)")}</button>
+          <button class="filter-btn active" onclick="filterProjects('all', this)">${t("All (6)", "Tous (6)")}</button>
+          <button class="filter-btn" onclick="filterProjects('resume', this)">${t("On My Resume (3)", "Sur le CV (3)")}</button>
           <button class="filter-btn" onclick="filterProjects('progress', this)">${t("In Progress (3)", "En Cours (3)")}</button>
           <button class="filter-btn" onclick="filterProjects('AI', this)">AI &amp; ML</button>
           <button class="filter-btn" onclick="filterProjects('Full-Stack', this)">Full-Stack</button>
@@ -274,10 +300,11 @@ const apps = {
               )}
             </p>
             <ul class="project-feature-list">
-              <li>${t("Hospital-ready clinical prediction workflows & diagnostic support", "Workflows cliniques d'aide au diagnostic")}</li>
-              <li>${t("Secure REST API with JWT authentication and doctor/patient management", "API REST sécurisée avec authentification JWT")}</li>
-              <li>${t("Random Forest ML model with prediction explainability via SHAP values", "Modèle Random Forest explicable via SHAP")}</li>
-              <li>${t("Relational persistence with MySQL and SQLAlchemy ORM", "Persistance relationnelle avec MySQL et SQLAlchemy")}</li>
+              <li>${t("Hospital-ready clinical prediction workflows for 5 diseases: Diabetes, Heart Disease, Kidney Disease, Liver Disease, Parkinson's", "Prédiction clinique pour 5 maladies : Diabète, Cardiaque, Rein, Foie, Parkinson")}</li>
+              <li>${t("Secure FastAPI REST API with JWT auth, role-based access (Admin/Doctor/Patient), and full user management", "API REST FastAPI sécurisée avec JWT, rôles Admin/Doctor/Patient et gestion utilisateurs complète")}</li>
+              <li>${t("Random Forest ML models per disease with SHAP explainability — doctors see exactly why a prediction was made", "Modèles Random Forest par maladie avec explicabilité SHAP — les médecins voient pourquoi chaque prédiction a été faite")}</li>
+              <li>${t("React dashboard with patient records, prediction history, and downloadable diagnostic reports", "Dashboard React avec dossiers patients, historique des prédictions et rapports téléchargeables")}</li>
+              <li>${t("Deployed to production — live at medpredect.vercel.app", "Déployé en production — disponible sur medpredect.vercel.app")}</li>
             </ul>
             <div class="project-tags-row">
               <span class="tech-pill">FastAPI</span>
@@ -287,13 +314,17 @@ const apps = {
               <span class="tech-pill">SHAP</span>
               <span class="tech-pill">MySQL</span>
               <span class="tech-pill">JWT</span>
+              <span class="tech-pill">🚀 Deployed</span>
             </div>
             <div class="project-card-actions">
-              <button class="btn-project-action btn-primary-action" onclick="openLightbox('assets/medpredict.jpg', 'MedPredict AI Interface', 'Doctor registration & workflow')">
-                🖼 ${t("View Screenshot", "Voir Capture")}
+              <a href="https://medpredect.vercel.app/dashboard" target="_blank" rel="noreferrer" class="btn-project-action btn-primary-action">
+                🌐 ${t("Live Demo", "Démo Live")} ↗
+              </a>
+              <button class="btn-project-action" onclick="openProjectDetail('medpredict')">
+                📋 ${t("Case Study", "Étude de Cas")}
               </button>
               <a href="https://github.com/Mfdalmaadi/medpredect.v.0.1" target="_blank" rel="noreferrer" class="btn-project-action">
-                🐙 ${t("GitHub", "Dépôt")} ↗
+                🐙 GitHub ↗
               </a>
             </div>
           </div>
@@ -318,14 +349,16 @@ const apps = {
               )}
             </p>
             <ul class="project-feature-list">
-              <li>${t("Dedicated regional discovery for Northern Morocco (Tangier, Tetouan, Chefchaouen)", "Découverte des destinations du nord du Maroc")}</li>
-              <li>${t("Secure REST API with multi-role permissions (Admin, Guide, Tourist)", "API REST sécurisée avec authentification multi-rôles")}</li>
-              <li>${t("Interactive geographic map integration & booking workflows", "Cartes interactives et flux de réservations complet")}</li>
+              <li>${t("Tourism discovery for Northern Morocco — Tangier, Tetouan, Chefchaouen with place listings and reviews", "Découverte touristique : Tanger, Tétouan, Chefchaouen avec fiches lieux et avis")}</li>
+              <li>${t("Multi-role REST API: Admin manages content, Guides list services, Tourists explore & book", "API REST multi-rôles : Admin gère le contenu, Guides publient des services, Touristes réservent")}</li>
+              <li>${t("Interactive maps, booking workflows, guide profiles, and an admin management dashboard", "Cartes interactives, flux de réservations, profils guides et tableau de bord admin")}</li>
+              <li>${t("Laravel backend (MVC + Sanctum auth) with a React SPA frontend — PFA graduation project", "Backend Laravel (MVC + Sanctum) avec frontend React SPA — projet de fin d'année PFA")}</li>
             </ul>
             <div class="project-tags-row">
               <span class="tech-pill">React</span>
               <span class="tech-pill">Laravel</span>
               <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">Sanctum</span>
               <span class="tech-pill">API REST</span>
               <span class="tech-pill">Bootstrap</span>
             </div>
@@ -333,8 +366,11 @@ const apps = {
               <button class="btn-project-action btn-primary-action" onclick="openLightbox('assets/theguide.jpg', 'THE GUIDE — Explore the North', 'Chefchaouen & Northern Morocco Discovery')">
                 🖼 ${t("View Screenshot", "Voir Capture")}
               </button>
+              <button class="btn-project-action" onclick="openProjectDetail('theguide')">
+                📋 ${t("Case Study", "Étude de Cas")}
+              </button>
               <a href="https://github.com/Ashraf-gitgud/The-Guide-App" target="_blank" rel="noreferrer" class="btn-project-action">
-                🐙 ${t("GitHub", "Dépôt")} ↗
+                🐙 GitHub ↗
               </a>
             </div>
           </div>
@@ -455,10 +491,211 @@ const apps = {
           </div>
         </article>
 
+        <!-- Project 6: TaskFlow — Laravel REST API -->
+        <article class="project-card-modern" data-type="resume" data-category="Full-Stack, Laravel, Backend">
+          <div class="project-card-body">
+            <div class="project-badge-bar">
+              <span class="project-type-tag tag-resume">✓ ${t("FEATURED PROJECT", "PROJET PHARE")}</span>
+              <span class="project-category-pill">Laravel 12 · REST API</span>
+            </div>
+            <h3>TaskFlow – ${t("Team Task Management API", "API de Gestion de Tâches d'Équipe")}</h3>
+            <p>
+              ${t(
+                "A production-grade Laravel 12 REST API for team task management. Handles multi-team membership, role-based permissions, Kanban boards with safe concurrent card moves, automatic task numbering, and a full activity history log.",
+                "API REST Laravel 12 de niveau production pour la gestion de tâches en équipe. Gestion multi-équipes, permissions basées sur les rôles, tableaux Kanban avec déplacements concurrents sécurisés, numérotation automatique des tâches et journal d'activité complet.",
+              )}
+            </p>
+            <ul class="project-feature-list">
+              <li>${t("Teams & roles: invite by email, per-membership roles, full policy layer for every action", "Équipes & rôles : invitation par email, rôles par adhésion, couche de politiques complète")}</li>
+              <li>${t("Kanban board with drag-and-drop endpoint using DB row locking to prevent race conditions", "Tableau Kanban avec endpoint de déplacement utilisant le verrouillage de lignes DB pour éviter les conflits")}</li>
+              <li>${t("40+ endpoints — auth, teams, invitations, workspaces, tasks, subtasks, labels, assignees", "40+ endpoints — auth, équipes, invitations, espaces, tâches, sous-tâches, labels, assignés")}</li>
+              <li>${t("Layered architecture: middleware → form requests → thin controllers → services → policies → API resources", "Architecture en couches : middleware → form requests → contrôleurs minces → services → politiques → ressources API")}</li>
+            </ul>
+            <div class="project-tags-row">
+              <span class="tech-pill">Laravel 12</span>
+              <span class="tech-pill">PHP 8.2</span>
+              <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">Sanctum</span>
+              <span class="tech-pill">REST API</span>
+              <span class="tech-pill">Postman</span>
+              <span class="tech-pill">Docker</span>
+              <span class="tech-pill">React (planned)</span>
+            </div>
+            <div class="project-card-actions">
+              <button class="btn-project-action btn-primary-action" onclick="openProjectDetail('taskflow')">
+                📋 ${t("Full Case Study", "Étude de Cas Complète")}
+              </button>
+              <span class="project-status-badge" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#fbbf24;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);padding:5px 12px;border-radius:20px;font-weight:600;">
+                ⚙ ${t("Backend Complete · Frontend Next", "Backend Terminé · Frontend Prochain")}
+              </span>
+            </div>
+          </div>
+        </article>
+
       </div>
     `,
   ],
 
+  detail_medpredict: [
+    "MedPredict AI — Case Study",
+    "🩺",
+    () => `
+      <div class="section-header">
+        <span class="section-badge">CASE STUDY · AI MEDICAL PLATFORM</span>
+        <h2 class="section-title">MedPredict AI</h2>
+        <p class="section-desc">${t("Full-stack AI clinical diagnostic platform — deployed to production.", "Plateforme IA de diagnostic clinique full-stack — déployée en production.")}</p>
+      </div>
+      <div class="case-study-body">
+        <div class="case-block">
+          <h4 class="case-block-title">🎯 ${t("The Problem", "Le Problème")}</h4>
+          <p>${t("Doctors and medical interns struggle to get quick, reliable risk assessments for common diseases. Manual diagnosis is slow and prone to bias. The goal was an AI-powered tool that gives instant predictions with transparent explanations.", "Les médecins peinent à obtenir rapidement des évaluations fiables pour les maladies courantes. Le diagnostic manuel est lent et sujet aux biais. L'objectif était un outil IA offrant des prédictions instantanées avec des explications transparentes.")}</p>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">🧠 ${t("What It Does", "Ce Qu'il Fait")}</h4>
+          <ul class="case-list">
+            <li>${t("Predicts 5 diseases: Diabetes, Heart Disease, Kidney Disease, Liver Disease, Parkinson's", "Prédit 5 maladies : Diabète, Cardiaque, Rein, Foie, Parkinson")}</li>
+            <li>${t("Random Forest ML models trained per disease, achieving high accuracy on validated datasets", "Modèles Random Forest par maladie, entraînés sur des jeux de données validés")}</li>
+            <li>${t("SHAP explainability layer: each prediction shows which medical features drove the result", "Couche d'explicabilité SHAP : chaque prédiction montre quels paramètres ont influencé le résultat")}</li>
+            <li>${t("JWT-secured FastAPI backend with Admin, Doctor, and Patient roles", "Backend FastAPI sécurisé par JWT avec rôles Admin, Doctor et Patient")}</li>
+            <li>${t("React SPA dashboard: patient records, prediction history, downloadable diagnostic reports", "Dashboard React SPA : dossiers patients, historique des prédictions, rapports téléchargeables")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">⚡ ${t("Technical Highlights", "Points Techniques Clés")}</h4>
+          <ul class="case-list">
+            <li>${t("FastAPI async endpoints with SQLAlchemy ORM and MySQL persistence", "Endpoints FastAPI asynchrones avec ORM SQLAlchemy et persistance MySQL")}</li>
+            <li>${t("Scikit-learn pipelines: data preprocessing, feature scaling, model training, and serialization", "Pipelines Scikit-learn : prétraitement, normalisation, entraînement et sérialisation")}</li>
+            <li>${t("SHAP integration for per-prediction feature importance — real clinical explainability", "Intégration SHAP pour l'importance des features par prédiction — explicabilité clinique réelle")}</li>
+            <li>${t("React frontend with protected routes, Axios interceptors, and responsive UI", "Frontend React avec routes protégées, intercepteurs Axios et UI responsive")}</li>
+            <li>${t("Deployed on Vercel (frontend) with live production access", "Déployé sur Vercel (frontend) avec accès production")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">📦 ${t("Tech Stack", "Stack Technique")}</h4>
+          <div class="project-tags-row" style="margin-top:10px;">
+            <span class="tech-pill">FastAPI</span><span class="tech-pill">Python 3.11</span>
+            <span class="tech-pill">React.js</span><span class="tech-pill">Scikit-learn</span>
+            <span class="tech-pill">SHAP</span><span class="tech-pill">MySQL</span>
+            <span class="tech-pill">SQLAlchemy</span><span class="tech-pill">JWT</span>
+            <span class="tech-pill">Vercel</span>
+          </div>
+        </div>
+        <div class="case-actions-row" style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://medpredect.vercel.app/dashboard" target="_blank" rel="noreferrer" class="btn-project-action btn-primary-action">🌐 ${t("Live Demo", "Démo Live")} ↗</a>
+          <a href="https://github.com/Mfdalmaadi/medpredect.v.0.1" target="_blank" rel="noreferrer" class="btn-project-action">🐙 GitHub ↗</a>
+          <button onclick="openLightbox('assets/medpredict.jpg', 'MedPredict AI Dashboard', 'Clinical prediction & patient management')" class="btn-project-action">🖼 ${t("Screenshot", "Capture")}</button>
+        </div>
+      </div>
+    `,
+  ],
+
+  detail_theguide: [
+    "THE GUIDE — Case Study",
+    "🗺",
+    () => `
+      <div class="section-header">
+        <span class="section-badge">CASE STUDY · PFA GRADUATION PROJECT</span>
+        <h2 class="section-title">THE GUIDE</h2>
+        <p class="section-desc">${t("Full-stack tourism platform for Northern Morocco — PFA final-year project.", "Plateforme touristique full-stack pour le nord du Maroc — Projet de Fin d'Année.")}</p>
+      </div>
+      <div class="case-study-body">
+        <div class="case-block">
+          <h4 class="case-block-title">🎯 ${t("The Idea", "L'Idée")}</h4>
+          <p>${t("Northern Morocco — Tangier, Tetouan, Chefchaouen — lacks a unified digital platform for tourists to discover places, book guides, and plan trips. THE GUIDE bridges that gap with a full-stack web platform serving tourists, local guides, and administrators.", "Le nord du Maroc manque d'une plateforme numérique unifiée pour découvrir des lieux, réserver des guides et planifier des voyages. THE GUIDE comble ce vide avec une application full-stack pour touristes, guides locaux et administrateurs.")}</p>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">🧩 ${t("What It Does", "Ce Qu'il Fait")}</h4>
+          <ul class="case-list">
+            <li>${t("Tourism discovery: places, attractions, and reviews for Tangier, Tetouan, and Chefchaouen", "Découverte touristique : lieux, attractions et avis pour Tanger, Tétouan et Chefchaouen")}</li>
+            <li>${t("Multi-role system: Tourists browse & book, Guides list services & manage reservations, Admins control content", "Système multi-rôles : Touristes naviguent & réservent, Guides publient services & gèrent réservations, Admins contrôlent le contenu")}</li>
+            <li>${t("Interactive geographic maps showing points of interest across the northern region", "Cartes géographiques interactives montrant les points d'intérêt dans la région nord")}</li>
+            <li>${t("Booking workflow with status tracking (pending, confirmed, cancelled)", "Flux de réservation avec suivi de statut (en attente, confirmé, annulé)")}</li>
+            <li>${t("Admin dashboard for content moderation, user management, and booking oversight", "Tableau de bord admin pour la modération du contenu, la gestion des utilisateurs et le suivi des réservations")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">⚡ ${t("Technical Highlights", "Points Techniques Clés")}</h4>
+          <ul class="case-list">
+            <li>${t("Laravel REST API with Sanctum token authentication and policy-based authorization", "API REST Laravel avec authentification Sanctum et autorisation basée sur les politiques")}</li>
+            <li>${t("React SPA with protected routes per role (Tourist / Guide / Admin)", "React SPA avec routes protégées par rôle (Touriste / Guide / Admin)")}</li>
+            <li>${t("MySQL relational schema with Eloquent ORM — optimized queries for map & listing views", "Schéma relationnel MySQL avec Eloquent ORM — requêtes optimisées pour les vues carte et liste")}</li>
+            <li>${t("Bootstrap-based responsive UI adapted for both desktop and mobile users", "UI responsive Bootstrap adaptée pour les utilisateurs desktop et mobile")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">📦 ${t("Tech Stack", "Stack Technique")}</h4>
+          <div class="project-tags-row" style="margin-top:10px;">
+            <span class="tech-pill">React.js</span><span class="tech-pill">Laravel 11</span>
+            <span class="tech-pill">MySQL</span><span class="tech-pill">Sanctum</span>
+            <span class="tech-pill">REST API</span><span class="tech-pill">Bootstrap 5</span>
+            <span class="tech-pill">Netlify</span><span class="tech-pill">Heroku</span>
+          </div>
+        </div>
+        <div class="case-actions-row" style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button onclick="openLightbox('assets/theguide.jpg', 'THE GUIDE — Explore the North', 'Northern Morocco Tourism Platform')" class="btn-project-action btn-primary-action">🖼 ${t("View Screenshot", "Voir Capture")}</button>
+          <a href="https://github.com/Ashraf-gitgud/The-Guide-App" target="_blank" rel="noreferrer" class="btn-project-action">🐙 GitHub ↗</a>
+        </div>
+      </div>
+    `,
+  ],
+
+  detail_taskflow: [
+    "TaskFlow — Full Case Study",
+    "📋",
+    () => `
+      <div class="section-header">
+        <span class="section-badge">CASE STUDY · LARAVEL 12 REST API</span>
+        <h2 class="section-title">TaskFlow</h2>
+        <p class="section-desc">${t("Production-grade team task management API — built with Laravel 12.", "API de gestion de tâches d'équipe de niveau production — construit avec Laravel 12.")}</p>
+      </div>
+      <div class="case-study-body">
+        <div class="case-block">
+          <h4 class="case-block-title">💡 ${t("The Idea", "L'Idée")}</h4>
+          <p>${t("Small teams often juggle tasks across chats and spreadsheets. TaskFlow gives each team one shared place to plan work, see who is doing what, and follow progress from 'To Do' to 'Done'.", "Les petites équipes jonglent souvent avec des tâches dans des chats et des tableurs. TaskFlow donne à chaque équipe un seul endroit partagé pour planifier le travail, voir qui fait quoi et suivre la progression de «À Faire» à «Terminé».")}</p>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">🔧 ${t("What It Does", "Ce Qu'il Fait")}</h4>
+          <ul class="case-list">
+            <li><b>${t("Accounts & Security:", "Comptes & Sécurité :")}</b> ${t("Sanctum tokens, login rate limiting, account suspension, strict field control", "Tokens Sanctum, limitation du taux de connexion, suspension de compte, contrôle strict des champs")}</li>
+            <li><b>${t("Teams & Roles:", "Équipes & Rôles :")}</b> ${t("Create teams, invite by email — roles live on membership so one person can lead one team and be a viewer in another", "Créer des équipes, inviter par email — les rôles sont attachés à l'adhésion, une personne peut diriger une équipe et être spectateur dans une autre")}</li>
+            <li><b>${t("Workspaces:", "Espaces de travail :")}</b> ${t("Project rooms with their own board columns, labels, and a short key (like APP) used to name tasks", "Salles de projet avec leurs propres colonnes de tableau, labels et une clé courte (comme APP) pour nommer les tâches")}</li>
+            <li><b>${t("Tasks:", "Tâches :")}</b> ${t("Auto-numbering (APP-1, APP-2…) safe under concurrent creation, priorities, types, due dates, estimates, subtasks, labels, assignees", "Numérotation automatique (APP-1, APP-2…) sécurisée en création concurrente, priorités, types, dates d'échéance, estimations, sous-tâches, labels, assignés")}</li>
+            <li><b>${t("Kanban Board:", "Tableau Kanban :")}</b> ${t("Single endpoint returns whole board — drag-and-drop move endpoint reorders cards without rewriting the whole column", "Un seul endpoint retourne tout le tableau — l'endpoint de déplacement réordonne les cartes sans réécrire toute la colonne")}</li>
+            <li><b>${t("Activity History:", "Historique d'Activité :")}</b> ${t("Every creation, edit, assignment, and move is recorded — the team sees who changed what and when", "Chaque création, modification, assignation et déplacement est enregistré — l'équipe voit qui a changé quoi et quand")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">⚡ ${t("Technical Highlights", "Points Techniques Clés")}</h4>
+          <ul class="case-list">
+            <li>${t("Layered architecture: middleware → form requests → thin controllers → service classes → policies → API resources", "Architecture en couches : middleware → form requests → contrôleurs minces → classes service → politiques → ressources API")}</li>
+            <li>${t("Database transactions and row locking for consistent multi-step operations (concurrent task creation)", "Transactions DB et verrouillage de lignes pour des opérations multi-étapes cohérentes (création concurrente de tâches)")}</li>
+            <li>${t("Soft deletes — nothing lost by accident — 14+ table relational schema with indexed queries", "Suppressions douces — rien de perdu par accident — schéma relationnel de 14+ tables avec requêtes indexées")}</li>
+            <li>${t("Laravel 12 modern features: typed enums, attribute casting, custom pivot models, route model binding", "Fonctionnalités modernes Laravel 12 : enums typés, casting d'attributs, modèles pivot personnalisés, liaison de modèles de route")}</li>
+            <li>${t("40+ endpoints — each tested in Postman including forbidden, invalid, and expired token cases", "40+ endpoints — chacun testé dans Postman incluant les cas interdits, invalides et tokens expirés")}</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">🚦 ${t("Status", "Statut")}</h4>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">✓ Auth & Teams</span>
+            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">✓ Workspaces</span>
+            <span style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">✓ Tasks & Kanban</span>
+            <span style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);color:#fbbf24;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">⏳ Comments & Notifications</span>
+            <span style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">📅 React Frontend</span>
+          </div>
+        </div>
+        <div class="case-block">
+          <h4 class="case-block-title">📦 ${t("Tech Stack", "Stack Technique")}</h4>
+          <div class="project-tags-row" style="margin-top:10px;">
+            <span class="tech-pill">Laravel 12</span><span class="tech-pill">PHP 8.2</span>
+            <span class="tech-pill">MySQL</span><span class="tech-pill">Sanctum</span>
+            <span class="tech-pill">REST API</span><span class="tech-pill">Postman</span>
+            <span class="tech-pill">Docker</span><span class="tech-pill">React (planned)</span>
+          </div>
+        </div>
+      </div>
+    `,
+  ],
   skills: [
     "Skills & Technical Toolkit",
     "⚙",
@@ -651,6 +888,8 @@ const apps = {
           </div>
         </article>
 
+
+
       </div>
     `,
   ],
@@ -710,6 +949,8 @@ const apps = {
           <span class="company-sub">${t("Baccalauréat Sciences Physiques", "Baccalauréat Sciences Physiques")}</span>
         </article>
 
+
+
       </div>
     `,
   ],
@@ -720,45 +961,162 @@ const apps = {
     () => `
       <div class="section-header">
         <span class="section-badge">06 / CERTIFICATIONS</span>
-        <h2 class="section-title">${t("Certifications", "Certifications")}</h2>
+        <h2 class="section-title">${t("Certifications & Verified Credentials", "Certifications & Titres Vérifiés")}</h2>
         <p class="section-desc">${t(
-          "Verified credentials from Cisco Networking Academy, 365 Data Science, and efe Maroc.",
-          "Certifications reconnues auprès d'institutions internationales et régionales.",
+          "Directly verified credentials from HackerRank, Cisco (Credly), 365 Data Science, and EFE Maroc.",
+          "Certifications et badges vérifiables directement sur HackerRank, Cisco (Credly), 365 Data Science et EFE Maroc.",
         )}</p>
       </div>
 
-      <div class="cards-timeline">
-        <article class="timeline-card">
-          <div class="card-header-bar">
-            <span class="card-date-badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);">✓ 365 DATA SCIENCE</span>
+      <div class="certs-showcase-grid">
+
+        <!-- 1. HackerRank SQL (Advanced) -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);">
+            <span style="font-weight:900; color:#fff; font-size:13px;">SQL</span>
           </div>
-          <h3>SQL</h3>
-          <span class="company-sub">365 Data Science</span>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12);">✓ HackerRank</span>
+              <span class="cert-type-pill">Advanced SQL • Database</span>
+            </div>
+            <h3 class="cert-title">SQL (Advanced)</h3>
+            <p class="cert-summary">${t("Validates mastery of complex SQL queries, recursive CTEs, window functions, query performance, and indexing.", "Valide la maîtrise des requêtes SQL complexes, CTE récursives, fonctions de fenêtrage et optimisation.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 ID: c285d3c495a1</span>
+              <a href="https://www.hackerrank.com/certificates/c285d3c495a1" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View Certificate</span> ↗
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="timeline-card">
-          <div class="card-header-bar">
-            <span class="card-date-badge" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4);">✓ CISCO</span>
+        <!-- 2. HackerRank Frontend Developer (React) -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #00ea64 0%, #008f3d 100%);">
+            <span style="font-weight:900; color:#061b0c; font-size:15px;">⚛</span>
           </div>
-          <h3>Python Essentials 1</h3>
-          <span class="company-sub">Cisco Networking Academy</span>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #34d399; border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.12);">✓ HackerRank</span>
+              <span class="cert-type-pill">React.js • JavaScript • CSS</span>
+            </div>
+            <h3 class="cert-title">Frontend Developer (React)</h3>
+            <p class="cert-summary">${t("Validates competence in React SPA architectures, hooks, state management, components, and responsive frontends.", "Valide les compétences en architecture React SPA, hooks, gestion d'état et interfaces réactives.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 ID: 93085b7dd1b4</span>
+              <a href="https://www.hackerrank.com/certificates/93085b7dd1b4" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View Certificate</span> ↗
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="timeline-card">
-          <div class="card-header-bar">
-            <span class="card-date-badge" style="background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4);">✓ CISCO</span>
+        <!-- 3. HackerRank Java (Basic) -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);">
+            <span style="font-weight:900; color:#fff; font-size:13px;">Java</span>
           </div>
-          <h3>Computer Hardware Basics</h3>
-          <span class="company-sub">Cisco Networking Academy</span>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #fb923c; border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.12);">✓ HackerRank</span>
+              <span class="cert-type-pill">Java • OOP • Core</span>
+            </div>
+            <h3 class="cert-title">Java (Basic)</h3>
+            <p class="cert-summary">${t("Validates fundamentals of Java, Object-Oriented Programming (OOP), inheritance, abstract classes, and control flow.", "Valide les fondamentaux du langage Java, la programmation orientée objet (POO), l'héritage et les flux de contrôle.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 ID: 26be404149cd</span>
+              <a href="https://www.hackerrank.com/certificates/26be404149cd" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View Certificate</span> ↗
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="timeline-card">
-          <div class="card-header-bar">
-            <span class="card-date-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.4);">✓ EFE MAROC</span>
+        <!-- 4. 365 Data Science SQL -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);">
+            <span style="font-weight:900; color:#fff; font-size:13px;">365</span>
           </div>
-          <h3>Soft Skills</h3>
-          <span class="company-sub">efe Maroc</span>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12);">✓ 365 Data Science</span>
+              <span class="cert-type-pill">SQL Course • Databases</span>
+            </div>
+            <h3 class="cert-title">SQL Course Certificate</h3>
+            <p class="cert-summary">${t("Comprehensive relational database course covering schema design, CRUD, aggregate functions, and multi-table joins.", "Formation approfondie en bases de données relationnelles, conception de schéma, fonctions d'agrégation et jointures.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 ID: CC-4BABD03D13</span>
+              <a href="https://learn.365datascience.com/certificates/CC-4BABD03D13/" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View Certificate</span> ↗
+              </a>
+            </div>
+          </div>
         </article>
+
+        <!-- 5. Cisco Python Essentials 1 (Credly) -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #38bdf8 0%, #1e40af 100%);">
+            <span style="font-weight:900; color:#fff; font-size:14px;">Py</span>
+          </div>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12);">✓ Cisco • Credly</span>
+              <span class="cert-type-pill">Python • Algorithmique</span>
+            </div>
+            <h3 class="cert-title">Python Essentials 1</h3>
+            <p class="cert-summary">${t("Cisco Networking Academy badge for foundational Python: syntax, data collections, functions, modules, and error handling.", "Badge Cisco Networking Academy certifiant les compétences fondamentales en programmation et scripting Python.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 Credly Verified Badge</span>
+              <a href="https://www.credly.com/badges/7a9fa106-07b3-4bf2-9c40-5b555dd2d326" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View on Credly</span> ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Cisco Computer Hardware Basics (Credly) -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #64748b 0%, #1e293b 100%);">
+            <span style="font-size:16px;">🖥</span>
+          </div>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #94a3b8; border-color: rgba(148, 163, 184, 0.4); background: rgba(148, 163, 184, 0.12);">✓ Cisco • Credly</span>
+              <span class="cert-type-pill">Hardware • Architecture</span>
+            </div>
+            <h3 class="cert-title">Computer Hardware Basics</h3>
+            <p class="cert-summary">${t("System architecture, computing hardware, internal components, peripheral buses, and low-level diagnostic methods.", "Architecture des ordinateurs, composants internes, périphériques et méthodologies de diagnostic matériel.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 Credly Verified Badge</span>
+              <a href="https://www.credly.com/badges/d0dc9b12-59e5-4702-92b9-7dfd0dedce82" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View on Credly</span> ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. EFE Maroc Soft Skills -->
+        <article class="cert-card-premium">
+          <div class="cert-badge-icon" style="background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%);">
+            <span style="font-size:16px;">💡</span>
+          </div>
+          <div class="cert-content">
+            <div class="cert-meta-top">
+              <span class="cert-issuer-pill" style="color: #c084fc; border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.12);">✓ EFE Maroc</span>
+              <span class="cert-type-pill">Professional Workplace Skills</span>
+            </div>
+            <h3 class="cert-title">Soft Skills</h3>
+            <p class="cert-summary">${t("Professional communication, agile teamwork, problem-solving mindset, and workplace adaptability.", "Communication professionnelle, collaboration en équipe agile, esprit de résolution et adaptabilité.")}</p>
+            <div class="cert-footer-row">
+              <span class="cert-verified-tag">🛡 EFE Maroc Certified</span>
+              <a href="https://www.linkedin.com/in/el-moufaddal-maadi-79113431b/" target="_blank" rel="noreferrer" class="btn-cert-verify">
+                <span>View on LinkedIn</span> ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
       </div>
     `,
   ],
@@ -831,7 +1189,7 @@ const apps = {
           </div>
           <span class="channel-value">El Moufaddal Maadi</span>
           <div class="channel-actions">
-            <a href="https://www.linkedin.com/in/el-moufaddal-maadi/" target="_blank" rel="noreferrer" class="btn-mini-action">↗ ${t("LinkedIn Profile", "Voir Profil")}</a>
+            <a href="https://www.linkedin.com/in/el-moufaddal-maadi-79113431b/" target="_blank" rel="noreferrer" class="btn-mini-action">↗ ${t("LinkedIn Profile", "Voir Profil")}</a>
           </div>
         </div>
 
@@ -1166,11 +1524,12 @@ const termReply = (cmd) => {
 <span class="term-green">Databases:</span> MySQL, MongoDB, Oracle · SQLAlchemy ORM<br>
 <span class="term-green">DevOps:</span> Git, GitHub, Docker, Postman<br>
 <span class="term-green">ML / AI:</span> Scikit-learn, SHAP, Random Forest`,
-    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[ON RESUME]</span><br>
+    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[DEPLOYED ✓]</span><br>
 <span class="term-cyan">2.</span> <b>THE GUIDE</b> — React · Laravel · MySQL · Interactive Maps <span class="term-green">[ON RESUME]</span><br>
-<span class="term-cyan">3.</span> <b>NetPulse</b> — Python · Node.js · Docker · WebSockets <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">4.</span> <b>OmniStore</b> — Java Spring Boot · React · Redis <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">5.</span> <b>DevTask CLI</b> — Python · Bash · Docker <span class="term-accent">[IN PROGRESS]</span>`,
+<span class="term-cyan">3.</span> <b>TaskFlow API</b> — Laravel 12 · Sanctum · MySQL · Kanban <span class="term-green">[FEATURED]</span><br>
+<span class="term-cyan">4.</span> <b>NetPulse</b> — Python · Node.js · Docker · WebSockets <span class="term-accent">[IN PROGRESS]</span><br>
+<span class="term-cyan">5.</span> <b>OmniStore</b> — Java Spring Boot · React · Redis <span class="term-accent">[IN PROGRESS]</span><br>
+<span class="term-cyan">6.</span> <b>DevTask CLI</b> — Python · Bash · Docker <span class="term-accent">[IN PROGRESS]</span>`,
     experience: `<span class="term-green">1.</span> <b>Web Media Networks</b> — Analyste Développeur · 08/2025–08/2026 · Tanger<br>
 <span class="term-muted">   → Email infrastructure automation, deliverability analysis, IP management</span><br>
 <span class="term-green">2.</span> <b>HD-Maroc</b> — Web Developer Intern · 04/2025–05/2025 · Tanger<br>
@@ -1179,9 +1538,12 @@ const termReply = (cmd) => {
 <span class="term-cyan">2.</span> OFPPT ISTA NTIC Tanger — <b>Web Full-Stack Technician</b> · 2023–2025<br>
 <span class="term-cyan">3.</span> FPL Larache — Sciences Physiques SMP · 2022–2023<br>
 <span class="term-cyan">4.</span> Lycée Mansour Dahbi — <b>Baccalauréat Sciences Physiques</b> · 2022`,
-    certs: `<span class="term-green">✓</span> <b>SQL</b> — 365 Data Science<br>
-<span class="term-green">✓</span> <b>Python Essentials 1</b> — Cisco Networking Academy<br>
-<span class="term-green">✓</span> <b>Computer Hardware Basics</b> — Cisco Networking Academy<br>
+    certs: `<span class="term-green">✓</span> <b>SQL (Advanced)</b> — HackerRank (c285d3c495a1)<br>
+<span class="term-green">✓</span> <b>Frontend Developer (React)</b> — HackerRank (93085b7dd1b4)<br>
+<span class="term-green">✓</span> <b>Java (Basic)</b> — HackerRank (26be404149cd)<br>
+<span class="term-green">✓</span> <b>SQL</b> — 365 Data Science (CC-4BABD03D13)<br>
+<span class="term-green">✓</span> <b>Python Essentials 1</b> — Cisco / Credly<br>
+<span class="term-green">✓</span> <b>Computer Hardware Basics</b> — Cisco / Credly<br>
 <span class="term-green">✓</span> <b>Soft Skills</b> — efe Maroc`,
     contact: `<span class="term-cyan">Email:</span> maadimfdal@gmail.com<br>
 <span class="term-cyan">Phone:</span> +212 631 361 235<br>
@@ -1684,3 +2046,46 @@ setTimeout(() => {
     "El Moufaddal Maadi",
   );
 }, 1200);
+
+/* ------------------------------------------------------------
+   Interactive Theme Management (Dark Noir, Blue, Purple, White)
+   ------------------------------------------------------------ */
+function toggleThemeDropdown(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById("theme-palette-menu");
+  if (menu) {
+    menu.classList.toggle("open");
+  }
+}
+
+function setPortfolioTheme(themeName, itemEl) {
+  // Clear any existing theme classes on body
+  document.body.classList.remove("theme-noir", "theme-blue", "theme-purple", "theme-emerald", "theme-amber", "theme-light", "theme-dark");
+  document.body.classList.add(themeName);
+
+  // Update active status in dropdown
+  const items = document.querySelectorAll(".theme-palette-item");
+  items.forEach(it => it.classList.remove("active"));
+  if (itemEl) itemEl.classList.add("active");
+
+  const menu = document.getElementById("theme-palette-menu");
+  if (menu) menu.classList.remove("open");
+
+  const themeLabels = {
+    "theme-noir": ["Obsidian Noir", "Noir Obsidienne"],
+    "theme-blue": ["Midnight Cobalt", "Bleu Cobalt"],
+    "theme-purple": ["Dark Velvet", "Velours Violet"],
+    "theme-emerald": ["Deep Emerald", "Émeraude Sombre"],
+    "theme-amber": ["Smoked Amber", "Ambre Fumé"]
+  };
+
+  const labelPair = themeLabels[themeName] || ["Theme", "Thème"];
+  showToast(t(`Theme set to ${labelPair[0]}`, `Thème activé : ${labelPair[1]}`), "🎨");
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#theme-palette-wrapper")) {
+    const menu = document.getElementById("theme-palette-menu");
+    if (menu) menu.classList.remove("open");
+  }
+});
