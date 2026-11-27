@@ -270,11 +270,11 @@ const apps = {
         </span>
         <div class="project-filter-buttons">
           <button class="filter-btn active" onclick="filterProjects('all', this)">${t("All (6)", "Tous (6)")}</button>
-          <button class="filter-btn" onclick="filterProjects('resume', this)">${t("On My Resume (3)", "Sur le CV (3)")}</button>
-          <button class="filter-btn" onclick="filterProjects('progress', this)">${t("In Progress (3)", "En Cours (3)")}</button>
-          <button class="filter-btn" onclick="filterProjects('AI', this)">AI &amp; ML</button>
+          <button class="filter-btn" onclick="filterProjects('resume', this)">${t("On My Resume (2)", "Sur le CV (2)")}</button>
+          <button class="filter-btn" onclick="filterProjects('progress', this)">${t("In Progress (4)", "En Cours (4)")}</button>
+          <button class="filter-btn" onclick="filterProjects('Automation', this)">Automation</button>
           <button class="filter-btn" onclick="filterProjects('Full-Stack', this)">Full-Stack</button>
-          <button class="filter-btn" onclick="filterProjects('DevOps', this)">Automation</button>
+          <button class="filter-btn" onclick="filterProjects('AI', this)">AI &amp; ML</button>
         </div>
       </div>
 
@@ -376,126 +376,134 @@ const apps = {
           </div>
         </article>
 
-        <!-- Project 3: NetPulse (IN PROGRESS) WITH MOCKUP -->
-        <article class="project-card-modern" data-type="progress" data-category="DevOps, Automation, Infrastructure">
-          <div class="project-img-banner" onclick="openLightbox('assets/netpulse.jpg', 'NetPulse — Infrastructure & Deliverability Dashboard', 'Python • Node.js • Docker • Real-Time Telemetry')">
-            <img src="assets/netpulse.jpg" alt="NetPulse Screenshot">
-            <span class="img-zoom-badge">🔍 ${t("Click to Expand", "Agrandir")}</span>
-          </div>
+        <!-- In-Progress Project 1: FlowForge -->
+        <article class="project-card-modern" data-type="progress" data-category="Full-Stack, Automation, TypeScript">
           <div class="project-card-body">
             <div class="project-badge-bar">
               <span class="project-type-tag tag-progress">⏳ ${t("IN PROGRESS", "EN COURS")}</span>
-              <span class="project-category-pill">Automation &amp; Infra</span>
+              <span class="project-category-pill">React Flow • NestJS • BullMQ</span>
             </div>
-            <h3>NetPulse – ${t("Real-Time Infrastructure & IP Monitor", "Supervision Réseau & Délivrabilité")}</h3>
+            <h3>FlowForge – ${t("Visual Workflow Automation Platform", "Plateforme Visuelle d'Automatisation de Workflows")}</h3>
             <p>
               ${t(
-                "Real-time diagnostic platform for IP address reachability, server uptime, and email delivery telemetry. Triggers automated remediation scripts and alerts when anomalies are detected.",
-                "Outil automatisé de supervision en temps réel des adresses IP, de la disponibilité des serveurs et de la délivrabilité email avec scripts d'auto-remédiation.",
+                "A visual workflow automation platform that allows users to design, execute, and manage automated processes through an intuitive node-based editor. The platform connects triggers, conditional logic, and external services to automate repetitive tasks and streamline business workflows.",
+                "Plateforme visuelle d'automatisation permettant de concevoir, exécuter et piloter des processus automatisés via un éditeur basé sur des nœuds. Connecte déclencheurs, logique conditionnelle et services tiers pour fluidifier les opérations."
               )}
             </p>
             <ul class="project-feature-list">
-              <li>${t("IP subnet telemetry, latency monitoring & deliverability diagnostics", "Surveillance automatisée des adresses IP")}</li>
-              <li>${t("Automated bash/Python error-handling and incident triggers", "Déclenchement automatique de scripts de diagnostic")}</li>
-              <li>${t("Live WebSocket dashboard with Dockerized architecture", "Supervision temps réel via Docker")}</li>
+              <li><b>${t("Visual Builder:", "Constructeur Visuel :")}</b> ${t("Drag-and-drop workflow builder with interactive customizable nodes and execution logic", "Éditeur glisser-déposer interactif avec nœuds personnalisables et logique d'exécution")}</li>
+              <li><b>${t("Triggers & Branching:", "Déclencheurs & Branchements :")}</b> ${t("Webhooks, cron/scheduled triggers, conditional branching, and multi-path routing", "Webhooks, déclencheurs planifiés, branchements conditionnels et routage multi-chemins")}</li>
+              <li><b>${t("Resilient Execution:", "Exécution Résiliente :")}</b> ${t("Asynchronous task processing via BullMQ & Redis, execution history, automatic retries, and error handling", "Traitement asynchrone avec BullMQ & Redis, historique complet, reprises automatiques et gestion des erreurs")}</li>
+              <li><b>${t("Integrations:", "Intégrations :")}</b> ${t("Third-party API connectors, REST webhooks, and extensible execution workers", "Connecteurs API tiers, webhooks REST et workers d'exécution extensibles")}</li>
             </ul>
             <div class="project-tags-row">
-              <span class="tech-pill">Python</span>
+              <span class="tech-pill">React.js</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">React Flow</span>
               <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">NestJS</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">Redis</span>
+              <span class="tech-pill">BullMQ</span>
               <span class="tech-pill">Docker</span>
-              <span class="tech-pill">Bash</span>
-              <span class="tech-pill">MySQL</span>
             </div>
             <div class="project-card-actions">
-              <button class="btn-project-action btn-primary-action" onclick="openLightbox('assets/netpulse.jpg', 'NetPulse Live Telemetry UI', 'Network traffic & IP deliverability graphs')">
-                🖼 ${t("View Screenshot", "Voir Capture")}
-              </button>
+              <span class="project-status-badge" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 12px;border-radius:20px;font-weight:600;">
+                ⚡ ${t("Node-Editor Core in Active Development", "Moteur de Nœuds en Développement Actif")}
+              </span>
               <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="btn-project-action">
-                🐙 ${t("GitHub", "Dépôt")} ↗
+                🐙 GitHub ↗
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Project 4: OmniStore (IN PROGRESS) WITH MOCKUP -->
-        <article class="project-card-modern" data-type="progress" data-category="Full-Stack, Enterprise, Java">
-          <div class="project-img-banner" onclick="openLightbox('assets/omnistore.jpg', 'OmniStore — Microservices Dashboard', 'Java Spring Boot • React • Redis • Docker')">
-            <img src="assets/omnistore.jpg" alt="OmniStore Screenshot">
-            <span class="img-zoom-badge">🔍 ${t("Click to Expand", "Agrandir")}</span>
-          </div>
+        <!-- In-Progress Project 2: Sentinel -->
+        <article class="project-card-modern" data-type="progress" data-category="Automation, Infrastructure, Full-Stack">
           <div class="project-card-body">
             <div class="project-badge-bar">
               <span class="project-type-tag tag-progress">⏳ ${t("IN PROGRESS", "EN COURS")}</span>
-              <span class="project-category-pill">Spring Boot • Java</span>
+              <span class="project-category-pill">Node.js • Python • Redis</span>
             </div>
-            <h3>OmniStore – ${t("Enterprise Microservices Platform", "Plateforme E-Commerce en Microservices")}</h3>
+            <h3>Sentinel – ${t("Infrastructure Monitoring & Incident Management", "Supervision d'Infrastructure & Gestion d'Incidents")}</h3>
             <p>
               ${t(
-                "Enterprise Java Spring Boot microservices platform featuring decoupled services for auth, catalog, and orders. Optimized with Redis caching and containerized with Docker.",
-                "Architecture d’entreprise en microservices avec Java Spring Boot et React. Gestion des services indépendants, mise en cache Redis et conteneurisation Docker.",
+                "A centralized monitoring platform designed to track the health, availability, and performance of servers, websites, and APIs. It provides real-time insights, detects service disruptions, and automates incident notifications to help developers maintain reliable infrastructure.",
+                "Plateforme centralisée conçue pour surveiller la santé, la disponibilité et les performances de serveurs, sites et APIs. Fournit des métriques temps réel, détecte les pannes et automatise les alertes d'incidents."
               )}
             </p>
             <ul class="project-feature-list">
-              <li>${t("Decoupled Spring Boot microservices with Spring Data JPA", "Microservices découplés Spring Boot")}</li>
-              <li>${t("Redis cache integration for rapid catalog throughput", "Accélération des requêtes via mise en cache Redis")}</li>
-              <li>${t("Stateless JWT security layer with role permissions", "Authentification sécurisée avec JWT")}</li>
+              <li><b>${t("Availability & Uptime:", "Disponibilité & Uptime :")}</b> ${t("Website and API availability monitoring with sub-second response-time tracking", "Surveillance continue des sites web et endpoints API avec suivi précis du temps de réponse")}</li>
+              <li><b>${t("Server Telemetry:", "Télémétrie Serveur :")}</b> ${t("Lightweight monitoring agent collecting CPU, RAM, and disk utilization metrics", "Agent léger de métriques collectant en continu l'usage CPU, RAM et disque")}</li>
+              <li><b>${t("Incident Detection:", "Détection d'Incidents :")}</b> ${t("Automated health checks, threshold alerts, and instant multi-channel incident notifications", "Vérifications d'état automatisées, alertes par seuils et notifications d'incidents instantanées")}</li>
+              <li><b>${t("Status Pages:", "Pages de Statut :")}</b> ${t("Historical performance analytics and public-facing real-time service status pages", "Analytique historique des performances et pages d'état publiques en temps réel")}</li>
             </ul>
             <div class="project-tags-row">
-              <span class="tech-pill">Spring Boot</span>
-              <span class="tech-pill">Java</span>
-              <span class="tech-pill">React</span>
+              <span class="tech-pill">React.js</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">Express.js</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">PostgreSQL</span>
               <span class="tech-pill">Redis</span>
               <span class="tech-pill">Docker</span>
             </div>
             <div class="project-card-actions">
-              <button class="btn-project-action btn-primary-action" onclick="openLightbox('assets/omnistore.jpg', 'OmniStore Microservices Catalog', 'Catalog overview & service health')">
-                🖼 ${t("View Screenshot", "Voir Capture")}
-              </button>
+              <span class="project-status-badge" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 12px;border-radius:20px;font-weight:600;">
+                📡 ${t("Agent & Telemetry Engine in Progress", "Moteur de Télémétrie & Agent en Cours")}
+              </span>
               <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="btn-project-action">
-                🐙 ${t("GitHub", "Dépôt")} ↗
+                🐙 GitHub ↗
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Project 5: DevTask Automation CLI -->
-        <article class="project-card-modern" data-type="progress" data-category="DevOps, Automation">
+        <!-- In-Progress Project 3: Nexus -->
+        <article class="project-card-modern" data-type="progress" data-category="Full-Stack, Laravel, Enterprise">
           <div class="project-card-body">
             <div class="project-badge-bar">
               <span class="project-type-tag tag-progress">⏳ ${t("IN PROGRESS", "EN COURS")}</span>
-              <span class="project-category-pill">Automation CLI</span>
+              <span class="project-category-pill">Laravel • React • PostgreSQL</span>
             </div>
-            <h3>DevTask – ${t("Server Automation & Cloud CLI", "CLI d’Automatisation & Scripts Serveur")}</h3>
+            <h3>Nexus – ${t("Multi-Tenant Enterprise Resource Planning (ERP)", "ERP Multi-Tenant pour la Gestion d'Entreprise")}</h3>
             <p>
               ${t(
-                "A lightweight command-line utility built with Python and Bash for automating server provisioning, database backups, and scheduled maintenance tasks.",
-                "Outil CLI léger en Python et Bash pour automatiser la maintenance des serveurs, la rotation des sauvegardes et le déploiement continu.",
+                "A modular business management platform designed to centralize and streamline company operations. It brings together essential business processes, including customer relationship management, human resources, inventory, procurement, and financial management within a unified, multi-tenant environment.",
+                "Plateforme modulaire de gestion d'entreprise centralisant l'ensemble des opérations métiers : CRM, gestion des ressources humaines, stocks, achats et comptabilité dans une architecture multi-tenant sécurisée."
               )}
             </p>
             <ul class="project-feature-list">
-              <li>${t("One-click Linux server environment provisioning", "Configuration en une commande d’environnements serveurs")}</li>
-              <li>${t("Automated MySQL backup rotation and local archiving", "Rotation automatique des sauvegardes")}</li>
-              <li>${t("Lightweight scripts optimized for production reliability", "Scripts légers et robustes pour la production")}</li>
+              <li><b>${t("Multi-Tenant Architecture:", "Architecture Multi-Tenant :")}</b> ${t("Multi-company isolation, granular RBAC permissions, and comprehensive activity audit logs", "Isolation stricte par entreprise, permissions fines par rôles (RBAC) et journaux d'audit complets")}</li>
+              <li><b>${t("Operations Management:", "Gestion des Opérations :")}</b> ${t("Customer relationship management (CRM), employee directory, and attendance management", "CRM complet, gestion des collaborateurs et suivi des présences")}</li>
+              <li><b>${t("Supply Chain & Stocks:", "Stocks & Approvisionnements :")}</b> ${t("Inventory tracking, suppliers catalog, and end-to-end purchase order workflows", "Gestion précise des stocks, référentiel fournisseurs et flux de commandes d'achat")}</li>
+              <li><b>${t("Finance & Analytics:", "Finance & Analytique :")}</b> ${t("Invoicing, expense tracking, and unified business intelligence dashboards", "Facturation automatisée, suivi des dépenses et tableaux de bord analytiques intégrés")}</li>
             </ul>
             <div class="project-tags-row">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">Bash</span>
+              <span class="tech-pill">React.js</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Laravel</span>
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">Redis</span>
               <span class="tech-pill">Docker</span>
-              <span class="tech-pill">Linux</span>
             </div>
             <div class="project-card-actions">
+              <span class="project-status-badge" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 12px;border-radius:20px;font-weight:600;">
+                🏢 ${t("Core Modules & Tenant Engine in Build", "Modules Métiers & Moteur Multi-Tenant en Cours")}
+              </span>
               <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="btn-project-action">
-                🐙 ${t("GitHub", "Dépôt")} ↗
+                🐙 GitHub ↗
               </a>
             </div>
           </div>
         </article>
 
         <!-- Project 6: TaskFlow — Laravel REST API -->
-        <article class="project-card-modern" data-type="resume" data-category="Full-Stack, Laravel, Backend">
+        <article class="project-card-modern" data-type="progress" data-category="Full-Stack, Laravel, Backend">
           <div class="project-card-body">
             <div class="project-badge-bar">
-              <span class="project-type-tag tag-resume">✓ ${t("FEATURED PROJECT", "PROJET PHARE")}</span>
+              <span class="project-type-tag tag-progress">⏳ ${t("IN PROGRESS", "EN COURS")}</span>
               <span class="project-category-pill">Laravel 12 · REST API</span>
             </div>
             <h3>TaskFlow – ${t("Team Task Management API", "API de Gestion de Tâches d'Équipe")}</h3>
@@ -1300,6 +1308,215 @@ const apps = {
     `,
   ],
 
+      settings: [
+    "Settings — Windows 11 System",
+    "⚙",
+    () => `
+      <div class="win11-settings-layout">
+        <!-- Settings Left Sidebar -->
+        <aside class="settings-sidebar">
+          <div class="settings-user-card">
+            <img src="assets/pic1.jpeg" alt="User Avatar" class="settings-user-avatar">
+            <div class="settings-user-meta">
+              <b>El Moufaddal Maadi</b>
+              <small>Developer Edition • Local Admin</small>
+            </div>
+          </div>
+          <nav class="settings-nav-list">
+            <button class="settings-nav-item active" onclick="switchSettingsTab('personalization', this)">
+              <span class="settings-nav-icon">🎨</span>
+              <span>${t("Personalization & Colors", "Personnalisation & Couleurs")}</span>
+            </button>
+            <button class="settings-nav-item" onclick="switchSettingsTab('system', this)">
+              <span class="settings-nav-icon">💻</span>
+              <span>${t("System & Architecture", "Système & Spécifications")}</span>
+            </button>
+            <button class="settings-nav-item" onclick="switchSettingsTab('developer', this)">
+              <span class="settings-nav-icon">⚡</span>
+              <span>${t("Developer Environment", "Environnement Développeur")}</span>
+            </button>
+            <button class="settings-nav-item" onclick="switchSettingsTab('network', this)">
+              <span class="settings-nav-icon">🌐</span>
+              <span>${t("Network & Telemetry", "Réseau & Télémétrie")}</span>
+            </button>
+            <button class="settings-nav-item" onclick="switchSettingsTab('about_sys', this)">
+              <span class="settings-nav-icon">ℹ</span>
+              <span>${t("About Windows Edition", "À Propos du Système")}</span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Settings Main Content Canvas -->
+        <section class="settings-content-pane">
+          
+          <!-- TAB 1: Personalization & Themes -->
+          <div class="settings-tab-page active" id="tab-personalization">
+            <div class="settings-tab-header">
+              <h2>${t("Personalization & Aesthetic Accents", "Personnalisation & Accents Esthétiques")}</h2>
+              <p>${t("Obsidian Noir is the authentic default (pure dark with natural silver surfer). Switching themes dynamically shifts all portfolio borders, glows, interactive states, and Silver Surfer hue.", "Obsidian Noir est le mode par défaut authentique (noir épuré avec Silver Surfer argent naturel). Les autres thèmes adaptent dynamiquement l'intégralité du portfolio et la teinte de Silver Surfer.")}</p>
+            </div>
+
+            <!-- Theme Palette Swatches -->
+            <div class="settings-theme-selector">
+              <div class="theme-card-option" onclick="setPortfolioTheme('theme-noir', this)">
+                <div class="theme-preview-dot swatch-noir"></div>
+                <div class="theme-card-name">Obsidian Noir</div>
+                <div class="theme-card-sub">${t("Default · Silver Metallic", "Défaut · Argent Métallique")}</div>
+              </div>
+              <div class="theme-card-option" onclick="setPortfolioTheme('theme-blue', this)">
+                <div class="theme-preview-dot swatch-blue"></div>
+                <div class="theme-card-name">Midnight Cobalt</div>
+                <div class="theme-card-sub">${t("Sapphire Glow", "Lueur Saphir")}</div>
+              </div>
+              <div class="theme-card-option" onclick="setPortfolioTheme('theme-purple', this)">
+                <div class="theme-preview-dot swatch-purple"></div>
+                <div class="theme-card-name">Dark Velvet</div>
+                <div class="theme-card-sub">${t("Royal Amethyst", "Améthyste Royale")}</div>
+              </div>
+              <div class="theme-card-option" onclick="setPortfolioTheme('theme-emerald', this)">
+                <div class="theme-preview-dot swatch-emerald"></div>
+                <div class="theme-card-name">Deep Emerald</div>
+                <div class="theme-card-sub">${t("Cyber Matrix", "Matrice Cyber")}</div>
+              </div>
+              <div class="theme-card-option" onclick="setPortfolioTheme('theme-amber', this)">
+                <div class="theme-preview-dot swatch-amber"></div>
+                <div class="theme-card-name">Smoked Amber</div>
+                <div class="theme-card-sub">${t("Solar Bronze", "Bronze Solaire")}</div>
+              </div>
+            </div>
+
+            <div class="settings-card-group">
+              <div class="settings-control-row">
+                <div class="settings-ctrl-text">
+                  <b>${t("Display Language", "Langue d'Affichage")}</b>
+                  <small>${t("Instant two-way translation between English and Français", "Bascule instantanée entre l'anglais et le français")}</small>
+                </div>
+                <button class="settings-btn-action" onclick="toggleLanguage()">${t("Switch (EN / FR)", "Basculer (EN / FR)")}</button>
+              </div>
+
+              <div class="settings-control-row">
+                <div class="settings-ctrl-text">
+                  <b>${t("Desktop Icons Size", "Taille des Icônes Bureau")}</b>
+                  <small>${t("Adjust size of desktop launcher tiles", "Ajuster la dimension des lanceurs du bureau")}</small>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="settings-btn-action" onclick="changeIconSize('medium')">${t("Medium", "Moyennes")}</button>
+                  <button class="settings-btn-action" onclick="changeIconSize('large')">${t("Large", "Grandes")}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: System Specifications -->
+          <div class="settings-tab-page" id="tab-system">
+            <div class="settings-tab-header">
+              <h2>${t("System Hardware & Environment", "Spécifications Système & Matériel")}</h2>
+              <p>${t("Virtual workstation specs and client runtime telemetry.", "Spécifications de la station de travail et télémétrie d'exécution.")}</p>
+            </div>
+            <div class="settings-specs-grid">
+              <div class="spec-tile">
+                <span class="spec-label">${t("Host System", "Système Hôte")}</span>
+                <span class="spec-value">Windows 11 Portfolio Edition (Build 22631)</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Processor Architecture", "Architecture Processeur")}</span>
+                <span class="spec-value">x86_64 Full-Stack Virtual Core</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Memory & Cache", "Mémoire & Cache")}</span>
+                <span class="spec-value">16.0 GB Virtual RAM · Redis L1 Cache</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Engine Runtime", "Moteur d'Exécution")}</span>
+                <span class="spec-value">V8 Chromium · Node.js 22 LTS · PHP 8.2</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Graphics Acceleration", "Accélération Graphique")}</span>
+                <span class="spec-value">Hardware Accelerated WebGL / CSS Compositor</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Geographic Node", "Nœud Géographique")}</span>
+                <span class="spec-value">Tangier, Morocco (35.7595° N, 5.8340° W)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Developer Environment -->
+          <div class="settings-tab-page" id="tab-developer">
+            <div class="settings-tab-header">
+              <h2>${t("Developer Toolkit & Terminal Shell", "Outils Développeur & Terminal")}</h2>
+              <p>${t("Configuration for terminal environment, dev tools, and git profiles.", "Configuration du shell interactif, des dépendances et de l'environnement git.")}</p>
+            </div>
+            <div class="settings-card-group">
+              <div class="settings-control-row">
+                <div class="settings-ctrl-text">
+                  <b>${t("Interactive Windows Terminal", "Terminal PowerShell Interactif")}</b>
+                  <small>${t("Launch built-in PowerShell 7.4 environment with custom commands", "Lancer l'environnement PowerShell 7.4 intégré avec commandes personnalisées")}</small>
+                </div>
+                <button class="settings-btn-action" onclick="openApp('terminal')">${t("Launch Terminal", "Ouvrir Terminal")}</button>
+              </div>
+              <div class="settings-control-row">
+                <div class="settings-ctrl-text">
+                  <b>${t("Official GitHub Repository Profile", "Dépôt & Profil GitHub")}</b>
+                  <small>${t("Inspect open source projects, commits, and releases", "Consulter les projets open-source, commits et livrables")}</small>
+                </div>
+                <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="settings-btn-action" style="text-decoration:none;">↗ github.com/Mfdalmaadi</a>
+              </div>
+              <div class="settings-control-row">
+                <div class="settings-ctrl-text">
+                  <b>${t("Curriculum Vitae (PDF)", "Curriculum Vitae (PDF)")}</b>
+                  <small>${t("Verified engineering resume with complete stack breakdown", "CV d'ingénieur vérifié avec détail complet des compétences")}</small>
+                </div>
+                <button class="settings-btn-action" onclick="openApp('resume')">${t("View Resume", "Consulter le CV")}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Network & Telemetry -->
+          <div class="settings-tab-page" id="tab-network">
+            <div class="settings-tab-header">
+              <h2>${t("Network Status & Availability", "État Réseau & Disponibilité")}</h2>
+              <p>${t("Live connectivity, communication channels, and status.", "Connectivité temps réel, canaux de contact et statut.")}</p>
+            </div>
+            <div class="settings-specs-grid">
+              <div class="spec-tile">
+                <span class="spec-label">${t("Status", "Statut")}</span>
+                <span class="spec-value" style="color:#34d399;">● ${t("Online & Open to Work", "En ligne & Disponible")}</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Network Adapter", "Adaptateur")}</span>
+                <span class="spec-value">Tangier Fiber 5G Ultra-Low Latency</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Direct Messaging", "Messagerie Directe")}</span>
+                <span class="spec-value">maadimfdal@gmail.com</span>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-label">${t("Phone / WhatsApp", "Téléphone / WhatsApp")}</span>
+                <span class="spec-value">+212 631 361 235</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: About System -->
+          <div class="settings-tab-page" id="tab-about_sys">
+            <div class="settings-tab-header">
+              <h2>${t("About Windows 11 Portfolio Edition", "À Propos de Windows 11 Portfolio")}</h2>
+              <p>${t("Architected and built by El Moufaddal Maadi.", "Conçu et développé par El Moufaddal Maadi.")}</p>
+            </div>
+            <div class="settings-card-group">
+              <div style="padding:14px 0; font-size:13px; line-height:1.6; color:#cbd5e1;">
+                <p><b>El Moufaddal Maadi</b> · Full-Stack Software Developer &amp; Automation Engineer based in Tangier, Morocco.</p>
+                <p style="margin-top:8px;">Education: Licence en Génie Informatique (HIGH-TECH Rabat) &amp; Technicien Spécialisé en Développement Web Full Stack (OFPPT NTIC Tanger).</p>
+                <p style="margin-top:8px; color:#94a3b8; font-size:11.5px;">Windows 11 Web Desktop OS · Version 24H2 · Engineered with pure JavaScript, HTML5 &amp; modern CSS3.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    `,
+  ],
   terminal: [
     "Windows Terminal — PowerShell 7.4",
     "›_",
@@ -1524,12 +1741,12 @@ const termReply = (cmd) => {
 <span class="term-green">Databases:</span> MySQL, MongoDB, Oracle · SQLAlchemy ORM<br>
 <span class="term-green">DevOps:</span> Git, GitHub, Docker, Postman<br>
 <span class="term-green">ML / AI:</span> Scikit-learn, SHAP, Random Forest`,
-    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[DEPLOYED ✓]</span><br>
-<span class="term-cyan">2.</span> <b>THE GUIDE</b> — React · Laravel · MySQL · Interactive Maps <span class="term-green">[ON RESUME]</span><br>
-<span class="term-cyan">3.</span> <b>TaskFlow API</b> — Laravel 12 · Sanctum · MySQL · Kanban <span class="term-green">[FEATURED]</span><br>
-<span class="term-cyan">4.</span> <b>NetPulse</b> — Python · Node.js · Docker · WebSockets <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">5.</span> <b>OmniStore</b> — Java Spring Boot · React · Redis <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">6.</span> <b>DevTask CLI</b> — Python · Bash · Docker <span class="term-accent">[IN PROGRESS]</span>`,
+    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[ON RESUME ✓]</span><br>
+<span class="term-cyan">2.</span> <b>THE GUIDE</b> — React · Laravel · MySQL · Interactive Maps <span class="term-green">[ON RESUME ✓]</span><br>
+<span class="term-cyan">3.</span> <b>FlowForge</b> — React Flow · NestJS · TypeScript · BullMQ · PostgreSQL <span class="term-accent">[IN PROGRESS]</span><br>
+<span class="term-cyan">4.</span> <b>Sentinel</b> — React · Node.js · Python · Redis · Docker <span class="term-accent">[IN PROGRESS]</span><br>
+<span class="term-cyan">5.</span> <b>Nexus ERP</b> — React · TypeScript · Laravel · PostgreSQL · Docker <span class="term-accent">[IN PROGRESS]</span><br>
+<span class="term-cyan">6.</span> <b>TaskFlow</b> — Laravel 12 · Sanctum · MySQL · Kanban · Docker <span class="term-accent">[IN PROGRESS]</span>`,
     experience: `<span class="term-green">1.</span> <b>Web Media Networks</b> — Analyste Développeur · 08/2025–08/2026 · Tanger<br>
 <span class="term-muted">   → Email infrastructure automation, deliverability analysis, IP management</span><br>
 <span class="term-green">2.</span> <b>HD-Maroc</b> — Web Developer Intern · 04/2025–05/2025 · Tanger<br>
@@ -2089,3 +2306,42 @@ document.addEventListener("click", (e) => {
     if (menu) menu.classList.remove("open");
   }
 });
+
+/* ------------------------------------------------------------
+   Background Video & Tint Controls
+   ------------------------------------------------------------ */
+function toggleBackgroundVideo() {
+  const v = document.getElementById("desktop-bg-video");
+  if (!v) return;
+  if (v.paused) {
+    v.play();
+    showToast(t("Background video playing", "Vidéo d'arrière-plan activée"), "🎬");
+  } else {
+    v.pause();
+    showToast(t("Background video paused", "Vidéo d'arrière-plan en pause"), "⏸");
+  }
+}
+
+function toggleVideoTint() {
+  const tint = document.getElementById("video-theme-tint");
+  if (!tint) return;
+  if (tint.style.display === "none") {
+    tint.style.display = "block";
+    showToast(t("Dynamic theme color tint enabled", "Teinte de thème activée"), "🎨");
+  } else {
+    tint.style.display = "none";
+    showToast(t("Color tint disabled", "Teinte de thème désactivée"), "⚪");
+  }
+}
+
+/* ------------------------------------------------------------
+   Settings App Tab Switching Logic
+   ------------------------------------------------------------ */
+function switchSettingsTab(tabName, btnElement) {
+  document.querySelectorAll(".settings-nav-item").forEach(b => b.classList.remove("active"));
+  if (btnElement) btnElement.classList.add("active");
+
+  document.querySelectorAll(".settings-tab-page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById("tab-" + tabName);
+  if (target) target.classList.add("active");
+}

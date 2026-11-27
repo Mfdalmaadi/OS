@@ -16,9 +16,15 @@
   </div>
 
   <main class="os" id="desktop-surface">
-    <!-- Atmospheric Rust Cohle Noir Wallpaper Backdrop -->
-    <div class="rust-wallpaper"></div>
-    <div class="rust-vignette"></div>
+    <!-- Atmospheric Silver Surfer Motion Video Wallpaper Backdrop -->
+    <div class="desktop-bg-video-wrapper">
+      <video id="desktop-bg-video" autoplay loop muted playsinline class="desktop-bg-video">
+        <source src="assets/silver-surfer.mp4" type="video/mp4">
+      </video>
+      <div class="desktop-bg-tint" id="video-theme-tint"></div>
+      <div class="desktop-bg-overlay"></div>
+    </div>
+    <div class="rust-wallpaper" style="display:none;"></div>
 
     <!-- Desktop Drag-Selection Marquee Box -->
     <div id="selection-box" class="selection-box"></div>
@@ -213,6 +219,13 @@
         <span>Terminal</span>
       </button>
 
+      <button data-app="settings" class="desktop-icon-btn" title="Settings & Parameters">
+        <div class="icon-bubble icon-settings">
+          <span class="icon-glyph">⚙</span>
+        </div>
+        <span>Settings</span>
+      </button>
+
       <button data-app="bin" class="desktop-icon-btn" title="Recycle Bin">
         <div class="icon-bubble icon-bin">
           <span class="icon-glyph">♲</span>
@@ -328,7 +341,7 @@
 
       <div class="quick-footer">
         <span class="battery-status">🔋 100% Fully Charged</span>
-        <button class="quick-settings-link" onclick="openApp('about')">⚙ Settings</button>
+        <button class="quick-settings-link" onclick="openApp('settings')">⚙ Settings</button>
       </div>
     </aside>
 
@@ -402,6 +415,10 @@
         <button data-app="terminal" class="start-app-btn">
           <div class="start-icon-wrap icon-terminal">›_</div>
           <span>Terminal</span>
+        </button>
+        <button data-app="settings" class="start-app-btn">
+          <div class="start-icon-wrap icon-settings">⚙</div>
+          <span>Settings</span>
         </button>
         <button data-app="explorer" class="start-app-btn">
           <div class="start-icon-wrap icon-explorer">📁</div>
@@ -481,33 +498,61 @@
           <input type="text" id="taskbar-search-input" placeholder="Search apps, skills, projects..." oninput="onTaskbarSearch(this.value)" autocomplete="off">
         </div>
 
-        <!-- Pinned Core Taskbar Apps -->
+        <!-- Pinned Core Taskbar Apps with Modern Fluent Icons -->
         <button class="taskbar-item" data-app="explorer" title="File Explorer">
-          <span class="t-icon">📁</span>
+          <div class="taskbar-modern-icon icon-tb-explorer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M3 6a2 2 0 0 1 2-2h4.5a2 2 0 0 1 1.4.6L12.4 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z" fill="#f59e0b" opacity=".3"/><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#fbbf24"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="about" title="About Me">
-          <span class="t-icon">👤</span>
+          <div class="taskbar-modern-icon icon-tb-about">
+            <img src="assets/pic1.jpeg" alt="About" class="tb-avatar-img">
+          </div>
         </button>
         <button class="taskbar-item" data-app="projects" title="Software Projects">
-          <span class="t-icon">&lt;/&gt;</span>
+          <div class="taskbar-modern-icon icon-tb-projects">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="skills" title="Skills &amp; Tech">
-          <span class="t-icon">⚙</span>
+          <div class="taskbar-modern-icon icon-tb-skills">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="experience" title="Experience">
-          <span class="t-icon">♜</span>
+          <div class="taskbar-modern-icon icon-tb-experience">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="education" title="Education">
-          <span class="t-icon">🎓</span>
+          <div class="taskbar-modern-icon icon-tb-education">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+        </button>
+        <button class="taskbar-item" data-app="certifications" title="Certificates">
+          <div class="taskbar-modern-icon icon-tb-certs">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.4 12.8L17 21l-5-3-5 3 1.6-8.2"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="contact" title="Contact Me">
-          <span class="t-icon">✉</span>
+          <div class="taskbar-modern-icon icon-tb-contact">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="terminal" title="Windows Terminal">
-          <span class="t-icon">›_</span>
+          <div class="taskbar-modern-icon icon-tb-terminal">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
         </button>
         <button class="taskbar-item" data-app="resume" title="Resume PDF">
-          <span class="t-icon">📄</span>
+          <div class="taskbar-modern-icon icon-tb-resume">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+        </button>
+        <button class="taskbar-item" data-app="settings" title="Settings">
+          <div class="taskbar-modern-icon icon-tb-settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
         </button>
       </div>
 
