@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>El Moufaddal Maadi | Full-Stack Developer &amp; Automation</title>
+  <title>El Moufaddal Maadi | Full-Stack Developer</title>
   <meta name="description" content="Portfolio of El Moufaddal Maadi — Full-Stack Web Developer & Automation Analyst based in Tangier, Morocco. React, Laravel, FastAPI, Python, MySQL.">
   <link rel="stylesheet" href="portfolio.css">
 </head>
@@ -33,52 +33,38 @@
     <div class="phone-status-bar">
       <div class="phone-status-left">
         <span class="phone-time-text" id="phone-status-time">22:30</span>
-        <span class="phone-carrier">5G</span>
-      </div>
+        </div>
       <div class="phone-dynamic-island">
         <span class="phone-camera-dot"></span>
       </div>
       <div class="phone-status-right">
-        <span>📶</span>
-        <span>100% 🔋</span>
-      </div>
+        </div>
     </div>
 
     <!-- Desktop Centered Hero Section -->
     <section class="hero" id="desktop-hero">
       <div class="edition-pill">
         <span class="win-icon-grid"><i></i><i></i><i></i><i></i></span>
-        <span>Windows 11 Portfolio Edition • Tangier, Morocco</span>
+        <span data-i18n="edition_pill" data-i18n-en="Windows 11 Portfolio Edition • Tangier, Morocco" data-i18n-fr="Édition Portfolio Windows 11 • Tanger, Maroc">Windows 11 Portfolio Edition • Tangier, Morocco</span>
       </div>
 
-      <!-- Smartphone Clock & Centered Profile Widget (Phone Mode <= 768px / phone-mode) -->
+      <!-- Smartphone Clock & Centered Profile Widget (Phone Mode <= 900px / phone-mode) -->
       <div class="phone-clock-widget">
         <div class="phone-digital-time" id="phone-digital-time">22:30</div>
         <div class="phone-date-sub" id="phone-date-sub">Thursday, September 8</div>
-        
-        <!-- Centered Mobile Profile Identity Card -->
-        <div class="phone-profile-card" onclick="openApp('about')">
-          <div class="phone-avatar-box">
-            <img src="assets/pic1.jpeg" alt="El Moufaddal Maadi" class="phone-avatar-img">
-            <span class="phone-online-dot"></span>
-          </div>
-          <div class="phone-profile-meta">
-            <h2 class="phone-profile-name">EL MOUFADDAL MAADI</h2>
-            <span class="phone-profile-title">Full-Stack Developer &bull; Automation</span>
-            <div class="phone-profile-tags">
-              <span class="phone-tag-loc">📍 Tangier, Boukhalef</span>
-              <span class="phone-tag-avail">🟢 Open to Work</span>
-            </div>
-          </div>
-        </div>
+      </div>
 
-        <!-- Mobile Quick Actions -->
-        <div class="phone-action-pills">
-          <button class="phone-pill-btn phone-pill-primary" onclick="openApp('about')"><span>👤</span> About Me</button>
-          <button class="phone-pill-btn" onclick="openApp('projects')"><span>💻</span> Projects</button>
-          <button class="phone-pill-btn" onclick="openApp('resume')"><span>📄</span> CV (PDF)</button>
-          <button class="phone-pill-btn" onclick="openApp('contact')"><span>✉</span> Contact</button>
-        </div>
+      <div class="phone-hero-badge">
+        <div class="phone-hero-name">EL MOUFADDAL <b>MAADI</b></div>
+        <div class="phone-hero-role" data-i18n="hero_role_short" data-i18n-en="Full-Stack Developer" data-i18n-fr="Développeur Full-Stack">Full-Stack Developer</div>
+      </div>
+
+      <!-- Mobile Quick Actions -->
+      <div class="phone-action-pills">
+        <button class="phone-pill-btn phone-pill-primary" onclick="openApp('about')"><span>👤</span> <span data-i18n="app_about" data-i18n-en="About Me" data-i18n-fr="À Propos">About Me</span></button>
+        <button class="phone-pill-btn" onclick="openApp('projects')"><span>💻</span> <span data-i18n="app_projects" data-i18n-en="Projects" data-i18n-fr="Projets">Projects</span></button>
+        <button class="phone-pill-btn" onclick="openApp('resume')"><span>📄</span> <span data-i18n="mobile_cv" data-i18n-en="CV (PDF)" data-i18n-fr="CV (PDF)">CV (PDF)</span></button>
+        <button class="phone-pill-btn" onclick="toggleLanguage()"><span>🌐</span> <span id="lang-mobile">FR</span></button>
       </div>
 
       <!-- Hero Typography -->
@@ -86,7 +72,7 @@
         <span class="first-name">EL MOUFADDAL</span>
         <b class="last-name">MAADI</b>
       </h1>
-      <p id="subtitle">FULL-STACK DEVELOPER &nbsp;•&nbsp; AUTOMATION &amp; INFRASTRUCTURE &nbsp;•&nbsp; SOFTWARE ENGINEER</p>
+      <p id="subtitle">FULL-STACK DEVELOPER</p>
 
       <div class="hero-actions">
         <button class="hero-btn primary-hero-btn" onclick="openApp('about')">
@@ -103,7 +89,7 @@
         <div class="theme-palette-wrapper" id="theme-palette-wrapper">
           <button class="hero-btn theme-palette-trigger" id="btn-theme-switcher" onclick="toggleThemeDropdown(event)" title="Choose Theme / Changer de Thème">
             <span class="theme-dot current-theme-dot"></span>
-            <span id="theme-btn-label">Theme</span>
+            <span id="theme-btn-label" data-i18n="btn_theme" data-i18n-en="Theme" data-i18n-fr="Thème">Theme</span>
             <span style="font-size:10px; opacity:0.7;">▼</span>
           </button>
           <div class="theme-palette-menu" id="theme-palette-menu">
@@ -153,84 +139,91 @@
         <div class="icon-bubble icon-explorer">
           <svg viewBox="0 0 48 48" class="svg-icon"><path fill="#FFA000" d="M40,12H22l-4-4H8c-2.2,0-4,1.8-4,4v24c0,2.2,1.8,4,4,4h32c2.2,0,4-1.8,4-4V16C44,13.8,42.2,12,40,12z"/><path fill="#FFCA28" d="M40,12H22l-4-4H8c-2.2,0-4,1.8-4,4v24c0,2.2,1.8,4,4,4h32c2.2,0,4-1.8,4-4V16C44,13.8,42.2,12,40,12z" opacity=".2"/><path fill="#FFD54F" d="M44,20H4c-2.2,0-4,1.8-4,4v14c0,2.2,1.8,4,4,4h40c2.2,0,4-1.8,4-4V24C48,21.8,46.2,20,44,20z"/><path fill="#29B6F6" d="M12 28h24v12H12z" opacity=".8"/></svg>
         </div>
-        <span>This PC</span>
+        <span class="app-label-text" data-i18n="app_explorer" data-i18n-en="This PC" data-i18n-fr="Ce PC">This PC</span>
       </button>
 
       <button data-app="about" class="desktop-icon-btn" title="About El Moufaddal Maadi">
         <div class="icon-bubble icon-about">
           <img src="assets/pic1.jpeg" alt="About Me" class="avatar-icon-small">
         </div>
-        <span>About Me</span>
+        <span class="app-label-text" data-i18n="app_about" data-i18n-en="About Me" data-i18n-fr="À Propos">About Me</span>
       </button>
 
       <button data-app="projects" class="desktop-icon-btn" title="Software Projects">
         <div class="icon-bubble icon-projects">
           <span class="icon-glyph">&lt;/&gt;</span>
         </div>
-        <span>Projects</span>
+        <span class="app-label-text" data-i18n="app_projects" data-i18n-en="Projects" data-i18n-fr="Projets">Projects</span>
       </button>
 
       <button data-app="skills" class="desktop-icon-btn" title="Skills &amp; Technologies">
         <div class="icon-bubble icon-skills">
           <span class="icon-glyph">⚙</span>
         </div>
-        <span>Skills</span>
+        <span class="app-label-text" data-i18n="app_skills" data-i18n-en="Skills" data-i18n-fr="Compétences">Skills</span>
       </button>
 
       <button data-app="experience" class="desktop-icon-btn" title="Professional Experience">
         <div class="icon-bubble icon-experience">
           <span class="icon-glyph">♜</span>
         </div>
-        <span>Experience</span>
+        <span class="app-label-text" data-i18n="app_experience" data-i18n-en="Experience" data-i18n-fr="Expérience">Experience</span>
       </button>
 
       <button data-app="education" class="desktop-icon-btn" title="Academic Education">
         <div class="icon-bubble icon-education">
           <span class="icon-glyph">🎓</span>
         </div>
-        <span>Education</span>
+        <span class="app-label-text" data-i18n="app_education" data-i18n-en="Education" data-i18n-fr="Formation">Education</span>
       </button>
 
       <button data-app="certifications" class="desktop-icon-btn" title="Certificates">
         <div class="icon-bubble icon-certifications">
           <span class="icon-glyph">★</span>
         </div>
-        <span>Certificates</span>
+        <span class="app-label-text" data-i18n="app_certifications" data-i18n-en="Certifications" data-i18n-fr="Certifications">Certificates</span>
       </button>
 
       <button data-app="contact" class="desktop-icon-btn" title="Contact Me">
         <div class="icon-bubble icon-contact">
           <span class="icon-glyph">✉</span>
         </div>
-        <span>Contact Me</span>
+        <span class="app-label-text" data-i18n="app_contact" data-i18n-en="Contact" data-i18n-fr="Contact">Contact Me</span>
       </button>
 
       <button data-app="resume" class="desktop-icon-btn" title="Resume PDF">
         <div class="icon-bubble icon-resume">
           <span class="icon-glyph-pdf">PDF</span>
         </div>
-        <span>Resume.pdf</span>
+        <span class="app-label-text" data-i18n="app_resume" data-i18n-en="Resume" data-i18n-fr="CV">Resume.pdf</span>
       </button>
 
       <button data-app="terminal" class="desktop-icon-btn" title="Windows Terminal">
         <div class="icon-bubble icon-terminal">
           <span class="icon-glyph">›_</span>
         </div>
-        <span>Terminal</span>
+        <span class="app-label-text" data-i18n="app_terminal" data-i18n-en="Terminal" data-i18n-fr="Terminal">Terminal</span>
+      </button>
+
+            <button data-app="games" class="desktop-icon-btn" title="Games / Jeux">
+        <div class="icon-bubble icon-games">
+          <span class="icon-glyph">🎮</span>
+        </div>
+        <span class="app-label-text" data-i18n="app_games" data-i18n-en="Games" data-i18n-fr="Jeux">Games</span>
       </button>
 
       <button data-app="settings" class="desktop-icon-btn" title="Settings & Parameters">
         <div class="icon-bubble icon-settings">
           <span class="icon-glyph">⚙</span>
         </div>
-        <span>Settings</span>
+        <span class="app-label-text" data-i18n="app_settings" data-i18n-en="Settings" data-i18n-fr="Paramètres">Settings</span>
       </button>
 
       <button data-app="bin" class="desktop-icon-btn" title="Recycle Bin">
         <div class="icon-bubble icon-bin">
           <span class="icon-glyph">♲</span>
         </div>
-        <span>Recycle Bin</span>
+        <span class="app-label-text" data-i18n="app_bin" data-i18n-en="Recycle Bin" data-i18n-fr="Corbeille">Recycle Bin</span>
       </button>
     </div>
 
@@ -239,111 +232,14 @@
 
     <!-- Desktop Right-Click Context Menu -->
     <div id="context-menu" class="win-context-menu">
-      <div class="ctx-item" onclick="changeIconSize('large')"><span class="ctx-icon">▦</span> <span>Large icons</span></div>
-      <div class="ctx-item" onclick="changeIconSize('medium')"><span class="ctx-icon">▤</span> <span>Medium icons</span></div>
+      <div class="ctx-item" onclick="changeIconSize('large')"><span class="ctx-icon">▦</span> <span data-i18n="ctx_large" data-i18n-en="Large icons" data-i18n-fr="Grandes icônes">Large icons</span></div>
+      <div class="ctx-item" onclick="changeIconSize('medium')"><span class="ctx-icon">▤</span> <span data-i18n="ctx_medium" data-i18n-en="Medium icons" data-i18n-fr="Icônes moyennes">Medium icons</span></div>
       <div class="ctx-divider"></div>
-      <div class="ctx-item" onclick="refreshDesktop()"><span class="ctx-icon">↻</span> <span>Refresh</span></div>
+      <div class="ctx-item" onclick="refreshDesktop()"><span class="ctx-icon">↻</span> <span data-i18n="ctx_refresh" data-i18n-en="Refresh" data-i18n-fr="Actualiser">Refresh</span></div>
       <div class="ctx-divider"></div>
-      <div class="ctx-item" onclick="openApp('terminal')"><span class="ctx-icon">›_</span> <span>Open in Terminal</span></div>
-      <div class="ctx-item" onclick="openApp('about')"><span class="ctx-icon">ℹ</span> <span>About El Moufaddal</span></div>
+      <div class="ctx-item" onclick="openApp('terminal')"><span class="ctx-icon">›_</span> <span data-i18n="ctx_terminal" data-i18n-en="Open in Terminal" data-i18n-fr="Ouvrir dans Terminal">Open in Terminal</span></div>
+      <div class="ctx-item" onclick="openApp('about')"><span class="ctx-icon">ℹ</span> <span data-i18n="ctx_about" data-i18n-en="About El Moufaddal" data-i18n-fr="À propos d'El Moufaddal">About El Moufaddal</span></div>
     </div>
-
-    <!-- Windows 11 Widgets Board (Left Flyout) -->
-    <aside id="widgets-panel" class="win-widgets-panel">
-      <div class="widgets-header">
-        <b>Widgets</b>
-        <span class="widgets-tag">Tangier, Morocco</span>
-      </div>
-      <div class="widgets-body">
-        <div class="widget-card weather-card">
-          <div class="widget-card-top">
-            <span class="weather-icon-big">🌤</span>
-            <div>
-              <h3>28°C</h3>
-              <p>Tangier, Morocco • Clear Sky</p>
-            </div>
-          </div>
-          <div class="weather-forecast-row">
-            <div><span>Now</span><b>28°</b></div>
-            <div><span>22:00</span><b>25°</b></div>
-            <div><span>00:00</span><b>23°</b></div>
-            <div><span>06:00</span><b>20°</b></div>
-            <div><span>12:00</span><b>30°</b></div>
-          </div>
-        </div>
-
-        <div class="widget-card">
-          <h4>Profile Quick Glance</h4>
-          <div class="widget-tech-pills">
-            <span class="tech-tag">React</span>
-            <span class="tech-tag">Laravel</span>
-            <span class="tech-tag">FastAPI</span>
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">MySQL</span>
-            <span class="tech-tag">Docker</span>
-          </div>
-          <p style="font-size: 11px; color: #94a3b8; margin: 8px 0 0;">
-            Computer Engineering Graduate & Full-Stack Developer.
-          </p>
-        </div>
-
-        <div class="widget-card quote-card">
-          <span class="quote-symbol">❝</span>
-          <p class="quote-text">Simplicity and resilience are the essence of robust software architecture.</p>
-          <small class="quote-author">— Rust Cohle Philosophy</small>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Windows 11 Quick Settings Panel (Right Flyout) -->
-    <aside id="quick-settings" class="win-quick-settings">
-      <div class="quick-tiles-grid">
-        <button class="quick-tile active" id="tile-wifi" onclick="toggleQuickTile(this)">
-          <span class="quick-tile-icon">📶</span>
-          <div class="quick-tile-text">
-            <b>Wi-Fi</b>
-            <small>Tangier-Fiber-5G</small>
-          </div>
-        </button>
-        <button class="quick-tile active" id="tile-bt" onclick="toggleQuickTile(this)">
-          <span class="quick-tile-icon">ᛒ</span>
-          <div class="quick-tile-text">
-            <b>Bluetooth</b>
-            <small>Connected</small>
-          </div>
-        </button>
-        <button class="quick-tile" id="tile-dark" onclick="toggleDarkMode(this)">
-          <span class="quick-tile-icon">🌙</span>
-          <div class="quick-tile-text">
-            <b>Dark theme</b>
-            <small id="theme-status">Enabled</small>
-          </div>
-        </button>
-        <button class="quick-tile" id="tile-night" onclick="toggleQuickTile(this)">
-          <span class="quick-tile-icon">☀</span>
-          <div class="quick-tile-text">
-            <b>Night light</b>
-            <small>Off</small>
-          </div>
-        </button>
-      </div>
-
-      <div class="quick-sliders">
-        <div class="slider-row">
-          <span>☀️</span>
-          <input type="range" min="30" max="100" value="100" class="win-slider" oninput="adjustBrightness(this.value)">
-        </div>
-        <div class="slider-row">
-          <span>🔊</span>
-          <input type="range" min="0" max="100" value="80" class="win-slider" oninput="adjustVolume(this.value)">
-        </div>
-      </div>
-
-      <div class="quick-footer">
-        <span class="battery-status">🔋 100% Fully Charged</span>
-        <button class="quick-settings-link" onclick="openApp('settings')">⚙ Settings</button>
-      </div>
-    </aside>
 
     <!-- Windows 11 Calendar & Notification Center (Bottom Right Flyout) -->
     <aside id="calendar-flyout" class="win-calendar-flyout">
@@ -352,107 +248,69 @@
         <button class="cal-toggle-btn" onclick="toggleCalendarMini()">^</button>
       </div>
       <div class="calendar-grid" id="cal-grid"></div>
-      <div class="notifications-section">
-        <div class="notif-header">
-          <span>Notifications</span>
-          <button onclick="clearNotifications()">Clear all</button>
-        </div>
-        <div class="notif-card" onclick="openApp('about')">
-          <div class="notif-icon">💼</div>
-          <div class="notif-content">
-            <b>Available for opportunities</b>
-            <p>Full-Stack Developer &amp; Automation Analyst based in Tangier. Open for full-time &amp; remote roles.</p>
-          </div>
-        </div>
-      </div>
     </aside>
 
     <!-- Windows 11 Start Menu (Desktop Mode) -->
     <aside id="startmenu" class="win11-start-menu">
       <div class="start-search-box">
         <span class="search-icon">⌕</span>
-        <input type="text" id="start-search-input" placeholder="Type here to search apps, skills, projects..." oninput="filterStartMenu(this.value)">
+        <input type="text" id="start-search-input" placeholder="Type here to search apps, skills, projects..." data-i18n-placeholder-en="Type here to search apps, skills, projects..." data-i18n-placeholder-fr="Rechercher des apps, compétences, projets..." oninput="filterStartMenu(this.value)">
       </div>
 
       <div class="start-section-title">
-        <b>Pinned</b>
-        <button class="all-apps-btn" onclick="openApp('explorer')">All apps &gt;</button>
+        <b data-i18n="start_pinned" data-i18n-en="Pinned" data-i18n-fr="Épinglé">Pinned</b>
+        <button class="all-apps-btn" onclick="openApp('explorer')"><span data-i18n="start_all_apps" data-i18n-en="All apps" data-i18n-fr="Toutes les apps">All apps &gt;</span></button>
       </div>
 
       <div class="start-pinned-grid" id="start-pinned-list">
         <button data-app="about" class="start-app-btn">
           <div class="start-icon-wrap icon-about"><img src="assets/pic1.jpeg" alt="About"></div>
-          <span>About Me</span>
+          <span class="app-label-text" data-i18n="app_about" data-i18n-en="About Me" data-i18n-fr="À Propos">About Me</span>
         </button>
         <button data-app="projects" class="start-app-btn">
           <div class="start-icon-wrap icon-projects">&lt;/&gt;</div>
-          <span>Projects</span>
+          <span class="app-label-text" data-i18n="app_projects" data-i18n-en="Projects" data-i18n-fr="Projets">Projects</span>
         </button>
         <button data-app="skills" class="start-app-btn">
           <div class="start-icon-wrap icon-skills">⚙</div>
-          <span>Skills</span>
+          <span class="app-label-text" data-i18n="app_skills" data-i18n-en="Skills" data-i18n-fr="Compétences">Skills</span>
         </button>
         <button data-app="experience" class="start-app-btn">
           <div class="start-icon-wrap icon-experience">♜</div>
-          <span>Experience</span>
+          <span class="app-label-text" data-i18n="app_experience" data-i18n-en="Experience" data-i18n-fr="Expérience">Experience</span>
         </button>
         <button data-app="education" class="start-app-btn">
           <div class="start-icon-wrap icon-education">🎓</div>
-          <span>Education</span>
+          <span class="app-label-text" data-i18n="app_education" data-i18n-en="Education" data-i18n-fr="Formation">Education</span>
         </button>
         <button data-app="certifications" class="start-app-btn">
           <div class="start-icon-wrap icon-certifications">★</div>
-          <span>Certificates</span>
+          <span class="app-label-text" data-i18n="app_certifications" data-i18n-en="Certifications" data-i18n-fr="Certifications">Certificates</span>
         </button>
         <button data-app="contact" class="start-app-btn">
           <div class="start-icon-wrap icon-contact">✉</div>
-          <span>Contact</span>
+          <span class="app-label-text" data-i18n="app_contact" data-i18n-en="Contact" data-i18n-fr="Contact">Contact</span>
         </button>
         <button data-app="resume" class="start-app-btn">
           <div class="start-icon-wrap icon-resume">PDF</div>
-          <span>Resume</span>
+          <span class="app-label-text" data-i18n="app_resume" data-i18n-en="Resume" data-i18n-fr="CV">Resume</span>
         </button>
         <button data-app="terminal" class="start-app-btn">
           <div class="start-icon-wrap icon-terminal">›_</div>
-          <span>Terminal</span>
+          <span class="app-label-text" data-i18n="app_terminal" data-i18n-en="Terminal" data-i18n-fr="Terminal">Terminal</span>
+        </button>
+                <button data-app="games" class="start-app-btn">
+          <div class="start-icon-wrap icon-games">🎮</div>
+          <span class="app-label-text" data-i18n="app_games" data-i18n-en="Games" data-i18n-fr="Jeux">Games</span>
         </button>
         <button data-app="settings" class="start-app-btn">
           <div class="start-icon-wrap icon-settings">⚙</div>
-          <span>Settings</span>
+          <span class="app-label-text" data-i18n="app_settings" data-i18n-en="Settings" data-i18n-fr="Paramètres">Settings</span>
         </button>
         <button data-app="explorer" class="start-app-btn">
           <div class="start-icon-wrap icon-explorer">📁</div>
-          <span>Explorer</span>
+          <span class="app-label-text" data-i18n="app_explorer_short" data-i18n-en="Explorer" data-i18n-fr="Explorateur">Explorer</span>
         </button>
-      </div>
-
-      <div class="start-section-title">
-        <b>Recommended</b>
-        <small style="color:#94a3b8; font-size:11px;">Recent Files</small>
-      </div>
-
-      <div class="start-recommended-list">
-        <div class="rec-item" onclick="openApp('resume')">
-          <div class="rec-icon rec-pdf">PDF</div>
-          <div class="rec-info">
-            <b>ElMoufaddal_Resume.pdf</b>
-            <small>Updated Resume • Just now</small>
-          </div>
-        </div>
-        <div class="rec-item" onclick="openApp('projects')">
-          <div class="rec-icon rec-ai">AI</div>
-          <div class="rec-info">
-            <b>MedPredict_AI_Architecture.py</b>
-            <small>FastAPI &amp; Scikit-learn • 2h ago</small>
-          </div>
-        </div>
-        <div class="rec-item" onclick="openApp('projects')">
-          <div class="rec-icon rec-web">WEB</div>
-          <div class="rec-info">
-            <b>TheGuide_Tourisme_North.jsx</b>
-            <small>React &amp; Laravel • Yesterday</small>
-          </div>
-        </div>
       </div>
 
       <footer class="start-footer">
@@ -460,15 +318,15 @@
           <img src="assets/pic1.jpeg" alt="El Moufaddal Maadi" class="start-avatar">
           <div class="start-user-text">
             <span class="start-user-name">El Moufaddal Maadi</span>
-            <small class="start-user-role">Full-Stack Developer</small>
+            <small class="start-user-role" data-i18n="user_role" data-i18n-en="Full-Stack Developer" data-i18n-fr="Développeur Full-Stack">Full-Stack Developer</small>
           </div>
         </div>
         <div class="power-btn-wrap">
           <button class="power-btn" id="power-btn" title="Power Options" onclick="togglePowerMenu(event)">⏻</button>
           <div class="power-menu" id="power-menu">
-            <button onclick="powerAction('sleep')"><span>💤</span> Sleep</button>
-            <button onclick="powerAction('restart')"><span>↻</span> Restart</button>
-            <button onclick="powerAction('shutdown')"><span>⏻</span> Shut down</button>
+            <button onclick="powerAction('sleep')"><span>💤</span> <span data-i18n="power_sleep" data-i18n-en="Sleep" data-i18n-fr="Veille">Sleep</span></button>
+            <button onclick="powerAction('restart')"><span>↻</span> <span data-i18n="power_restart" data-i18n-en="Restart" data-i18n-fr="Redémarrer">Restart</span></button>
+            <button onclick="powerAction('shutdown')"><span>⏻</span> <span data-i18n="power_shutdown" data-i18n-en="Shut down" data-i18n-fr="Arrêter">Shut down</span></button>
           </div>
         </div>
       </footer>
@@ -476,14 +334,6 @@
 
     <!-- Windows 11 Centered Taskbar -->
     <nav class="win11-taskbar" id="taskbar">
-      <!-- Left Widgets Button -->
-      <div class="taskbar-widgets" id="btn-widgets" onclick="toggleWidgets(event)">
-        <span class="widget-sun">🌤</span>
-        <div class="widget-text">
-          <b>28°C</b>
-          <span>Tangier</span>
-        </div>
-      </div>
 
       <!-- Center App Icons & Running Apps Dock -->
       <div class="taskbar-center">
@@ -495,7 +345,7 @@
         <!-- Working Clickable Taskbar Search Bar -->
         <div class="taskbar-search-box" id="taskbar-search" onclick="focusSearch()">
           <span class="search-glyph">⌕</span>
-          <input type="text" id="taskbar-search-input" placeholder="Search apps, skills, projects..." oninput="onTaskbarSearch(this.value)" autocomplete="off">
+          <input type="text" id="taskbar-search-input" placeholder="Search apps, skills, projects..." data-i18n-placeholder-en="Search apps, skills, projects..." data-i18n-placeholder-fr="Rechercher apps, compétences..." oninput="onTaskbarSearch(this.value)" autocomplete="off">
         </div>
 
         <!-- Pinned Core Taskbar Apps with Modern Fluent Icons -->
@@ -549,6 +399,11 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
         </button>
+                <button class="taskbar-item" data-app="games" title="Games / Jeux">
+          <div class="taskbar-modern-icon icon-tb-games">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+          </div>
+        </button>
         <button class="taskbar-item" data-app="settings" title="Settings">
           <div class="taskbar-modern-icon icon-tb-settings">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -558,11 +413,6 @@
 
       <!-- Right System Tray (Clean, Static Status Indicator) -->
       <div class="taskbar-system-tray">
-        <div class="tray-static-indicators" title="System Online • Connected • 100% Battery">
-          <span class="tray-item">📶</span>
-          <span class="tray-item">🔊</span>
-          <span class="tray-item">🔋</span>
-        </div>
 
         <!-- Clean Static Clock -->
         <div class="tray-clock-cluster" id="btn-clock" title="Tangier, Morocco Time">

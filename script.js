@@ -1,9 +1,11 @@
-﻿/* ============================================================
+/* ============================================================
    WINDOWS 11 PORTFOLIO OS — COMPLETE SCRIPT ENGINE
    El Moufaddal Maadi | Full-Stack Developer & Automation
    ============================================================ */
 
 let fr = false;
+let hasShownStartupWelcome = false;
+let currentGameTab = 'minesweeper';
 let zIndexCounter = 100;
 let windowOffset = 0;
 
@@ -16,7 +18,14 @@ function openProjectDetail(projectKey) {
 }
 
 // Translation helper: English (a) / French (b)
-const t = (a, b) => (fr ? b : a);
+const t = (a, b) => {
+  try {
+    const saved = localStorage.getItem("mfdal_os_lang");
+    if (saved === "fr") fr = true;
+    else if (saved === "en") fr = false;
+  } catch (e) {}
+  return fr ? b : a;
+};
 
 /* ------------------------------------------------------------
    Toast Notifications System
@@ -149,13 +158,13 @@ function filterStartMenu(query) {
    ------------------------------------------------------------ */
 const apps = {
   about: [
-    "About Me — El Moufaddal Maadi",
+    () => t("About Me — El Moufaddal Maadi", "À Propos — El Moufaddal Maadi"),
     "👤",
     () => `
       <div class="section-header">
         <span class="section-badge">01 / PROFILE</span>
         <h2 class="section-title">${t("El Moufaddal Maadi", "El Moufaddal Maadi")}</h2>
-        <p class="section-desc">${t("Full-Stack Developer & Automation Analyst — Tangier, Morocco.", "Développeur Full-Stack & Analyste Automatisation — Tanger, Maroc.")}</p>
+        <p class="section-desc">${t("Full-Stack Developer — Tangier, Morocco.", "Développeur Full-Stack — Tanger, Maroc.")}</p>
       </div>
 
       <!-- Hero Profile Card -->
@@ -545,7 +554,7 @@ const apps = {
   ],
 
   detail_medpredict: [
-    "MedPredict AI — Case Study",
+    () => t("MedPredict AI — Case Study", "MedPredict AI — Étude de Cas"),
     "🩺",
     () => `
       <div class="section-header">
@@ -598,7 +607,7 @@ const apps = {
   ],
 
   detail_theguide: [
-    "THE GUIDE — Case Study",
+    () => t("THE GUIDE — Case Study", "THE GUIDE — Étude de Cas"),
     "🗺",
     () => `
       <div class="section-header">
@@ -1257,268 +1266,165 @@ const apps = {
   ],
 
   explorer: [
-    "This PC — File Explorer",
+    () => t("This PC — File Explorer", "Ce PC — Explorateur de Fichiers"),
     "📁",
     () => `
       <div style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:rgba(0,0,0,0.25); border-radius:6px; margin-bottom:20px; font-size:12.5px;">
         <span>⌂</span>
-        <b>This PC</b>
+        <b>${t("This PC", "Ce PC")}</b>
         <span style="color:#94a3b8;">&gt;</span>
-        <span style="color:#94a3b8;">Local Disk (C:)</span>
+        <span style="color:#94a3b8;">${t("Local Disk (C:)", "Disque Local (C:)")}</span>
         <span style="color:#94a3b8;">&gt;</span>
-        <span style="color:#94a3b8;">Users</span>
+        <span style="color:#94a3b8;">${t("Users", "Utilisateurs")}</span>
         <span style="color:#94a3b8;">&gt;</span>
         <span style="color:#38bdf8;">ElMoufaddal</span>
       </div>
-      <h3 style="font-size:16px; margin-bottom:12px;">${t("Portfolio Applications & Documents", "Dossiers & Documents")}</h3>
-      <div class="start-pinned-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+      <h3 style="font-size:16px; margin-bottom:12px;">${t("Portfolio Applications & Documents", "Applications & Documents du Portfolio")}</h3>
+      <div class="start-pinned-grid" style="grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); margin-bottom: 24px;">
         <button onclick="openApp('about')" class="start-app-btn">
           <div class="start-icon-wrap icon-about"><img src="assets/pic1.jpeg" alt="About"></div>
-          <span>About Me</span>
+          <span>${t("About Me", "À Propos")}</span>
         </button>
         <button onclick="openApp('projects')" class="start-app-btn">
           <div class="start-icon-wrap icon-projects">&lt;/&gt;</div>
-          <span>Projects</span>
+          <span>${t("Projects", "Projets")}</span>
         </button>
         <button onclick="openApp('skills')" class="start-app-btn">
           <div class="start-icon-wrap icon-skills">⚙</div>
-          <span>Skills</span>
+          <span>${t("Skills", "Compétences")}</span>
         </button>
         <button onclick="openApp('experience')" class="start-app-btn">
           <div class="start-icon-wrap icon-experience">♜</div>
-          <span>Experience</span>
+          <span>${t("Experience", "Expérience")}</span>
         </button>
         <button onclick="openApp('education')" class="start-app-btn">
           <div class="start-icon-wrap icon-education">🎓</div>
-          <span>Education</span>
+          <span>${t("Education", "Formation")}</span>
         </button>
         <button onclick="openApp('certifications')" class="start-app-btn">
           <div class="start-icon-wrap icon-certifications">★</div>
-          <span>Certificates</span>
+          <span>${t("Certifications", "Certifications")}</span>
         </button>
         <button onclick="openApp('contact')" class="start-app-btn">
           <div class="start-icon-wrap icon-contact">✉</div>
-          <span>Contact</span>
+          <span>${t("Contact", "Contact")}</span>
         </button>
         <button onclick="openApp('resume')" class="start-app-btn">
           <div class="start-icon-wrap icon-resume">PDF</div>
-          <span>Resume.pdf</span>
+          <span>${t("Resume.pdf", "CV.pdf")}</span>
+        </button>
+        <button onclick="openApp('games')" class="start-app-btn">
+          <div class="start-icon-wrap icon-games">🎮</div>
+          <span>${t("Games", "Jeux")}</span>
+        </button>
+        <button onclick="openApp('settings')" class="start-app-btn">
+          <div class="start-icon-wrap icon-settings">⚙</div>
+          <span>${t("Settings", "Paramètres")}</span>
         </button>
       </div>
     `,
   ],
 
-      settings: [
-    "Settings — Windows 11 System",
-    "⚙",
+      games: [
+    () => t("Games — Arcade Center", "Jeux — Centre Arcade"),
+    "🎮",
     () => `
-      <div class="win11-settings-layout">
-        <!-- Settings Left Sidebar -->
-        <aside class="settings-sidebar">
-          <div class="settings-user-card">
-            <img src="assets/pic1.jpeg" alt="User Avatar" class="settings-user-avatar">
-            <div class="settings-user-meta">
-              <b>El Moufaddal Maadi</b>
-              <small>Developer Edition • Local Admin</small>
+      <div class="games-container">
+        <div class="games-tabs">
+          <button class="games-tab-btn ${currentGameTab === 'minesweeper' ? 'active' : ''}" id="tab-minesweeper-btn" onclick="switchGameTab('minesweeper')">
+            💣 ${t("Minesweeper", "Démineur")}
+          </button>
+          <button class="games-tab-btn ${currentGameTab === 'wordle' ? 'active' : ''}" id="tab-wordle-btn" onclick="switchGameTab('wordle')">
+            🟩 ${t("Wordle", "Wordle")}
+          </button>
+          <button class="games-tab-btn ${currentGameTab === 'g2048' ? 'active' : ''}" id="tab-g2048-btn" onclick="switchGameTab('g2048')">
+            🔢 2048
+          </button>
+        </div>
+
+        <!-- MINESWEEPER -->
+        <div class="games-view ${currentGameTab === 'minesweeper' ? 'active' : ''}" id="minesweeper-view" style="display:${currentGameTab === 'minesweeper' ? 'block' : 'none'};">
+          <div class="ms-header">
+            <div class="ms-diff-selector">
+              <button class="ms-diff-btn active" onclick="initMinesweeper('beginner')">${t("Beginner (9x9)", "Débutant (9x9)")}</button>
+              <button class="ms-diff-btn" onclick="initMinesweeper('intermediate')">${t("Intermediate (16x16)", "Intermédiaire (16x16)")}</button>
+              <button class="ms-diff-btn" onclick="initMinesweeper('expert')">${t("Expert (30x16)", "Expert (30x16)")}</button>
+            </div>
+            <div class="ms-panel">
+              <div class="ms-lcd" id="ms-mine-count">010</div>
+              <button class="ms-face-btn" id="ms-face" onclick="restartMinesweeper()" title="${t("Restart Game", "Recommencer")}">😊</button>
+              <div class="ms-lcd" id="ms-timer">000</div>
+            </div>
+            <div class="ms-mobile-controls">
+              <button class="ms-flag-mode-btn" id="ms-flag-toggle" onclick="toggleMinesweeperFlagMode()">
+                🚩 ${t("Flag Mode: OFF", "Mode Drapeau : NON")}
+              </button>
             </div>
           </div>
-          <nav class="settings-nav-list">
-            <button class="settings-nav-item active" onclick="switchSettingsTab('personalization', this)">
-              <span class="settings-nav-icon">🎨</span>
-              <span>${t("Personalization & Colors", "Personnalisation & Couleurs")}</span>
-            </button>
-            <button class="settings-nav-item" onclick="switchSettingsTab('system', this)">
-              <span class="settings-nav-icon">💻</span>
-              <span>${t("System & Architecture", "Système & Spécifications")}</span>
-            </button>
-            <button class="settings-nav-item" onclick="switchSettingsTab('developer', this)">
-              <span class="settings-nav-icon">⚡</span>
-              <span>${t("Developer Environment", "Environnement Développeur")}</span>
-            </button>
-            <button class="settings-nav-item" onclick="switchSettingsTab('network', this)">
-              <span class="settings-nav-icon">🌐</span>
-              <span>${t("Network & Telemetry", "Réseau & Télémétrie")}</span>
-            </button>
-            <button class="settings-nav-item" onclick="switchSettingsTab('about_sys', this)">
-              <span class="settings-nav-icon">ℹ</span>
-              <span>${t("About Windows Edition", "À Propos du Système")}</span>
-            </button>
-          </nav>
-        </aside>
+          <div class="ms-board-wrap">
+            <div class="ms-grid" id="ms-grid"></div>
+          </div>
+        </div>
 
-        <!-- Settings Main Content Canvas -->
-        <section class="settings-content-pane">
-          
-          <!-- TAB 1: Personalization & Themes -->
-          <div class="settings-tab-page active" id="tab-personalization">
-            <div class="settings-tab-header">
-              <h2>${t("Personalization & Aesthetic Accents", "Personnalisation & Accents Esthétiques")}</h2>
-              <p>${t("Obsidian Noir is the authentic default (pure dark with natural silver surfer). Switching themes dynamically shifts all portfolio borders, glows, interactive states, and Silver Surfer hue.", "Obsidian Noir est le mode par défaut authentique (noir épuré avec Silver Surfer argent naturel). Les autres thèmes adaptent dynamiquement l'intégralité du portfolio et la teinte de Silver Surfer.")}</p>
+        <!-- WORDLE -->
+        <div class="games-view ${currentGameTab === 'wordle' ? 'active' : ''}" id="wordle-view" style="display:${currentGameTab === 'wordle' ? 'block' : 'none'};">
+          <div class="wordle-header">
+            <div class="wordle-mode-switch">
+              <button class="wordle-mode-btn active" id="wordle-mode-daily" onclick="initWordle(false)">📅 ${t("Daily Puzzle", "Défi du Jour")}</button>
+              <button class="wordle-mode-btn" id="wordle-mode-random" onclick="initWordle(true)">🎲 ${t("Random Word", "Mot Aléatoire")}</button>
+              <button class="wordle-mode-btn" id="wordle-restart-btn" onclick="restartWordle()">🔄 ${t("New Game", "Nouveau Jeu")}</button>
             </div>
+            <div class="wordle-hint-sub">${t("Type with your keyboard or tap the keys below", "Tapez au clavier ou utilisez les touches ci-dessous")}</div>
+            <div class="wordle-msg" id="wordle-msg"></div>
+          </div>
+          <div class="wordle-board" id="wordle-board"></div>
+          <div class="wordle-keyboard" id="wordle-keyboard"></div>
+        </div>
 
-            <!-- Theme Palette Swatches -->
-            <div class="settings-theme-selector">
-              <div class="theme-card-option" onclick="setPortfolioTheme('theme-noir', this)">
-                <div class="theme-preview-dot swatch-noir"></div>
-                <div class="theme-card-name">Obsidian Noir</div>
-                <div class="theme-card-sub">${t("Default · Silver Metallic", "Défaut · Argent Métallique")}</div>
+        <!-- 2048 -->
+        <div class="games-view ${currentGameTab === 'g2048' ? 'active' : ''}" id="g2048-view" style="display:${currentGameTab === 'g2048' ? 'block' : 'none'};">
+          <div class="g2048-container">
+            <div class="g2048-header">
+              <div class="g2048-title-wrap">
+                <h3 class="g2048-title">2048</h3>
+                <span class="g2048-sub">${t("Join tiles to reach 2048!", "Fusionnez les tuiles jusqu'à 2048 !")}</span>
               </div>
-              <div class="theme-card-option" onclick="setPortfolioTheme('theme-blue', this)">
-                <div class="theme-preview-dot swatch-blue"></div>
-                <div class="theme-card-name">Midnight Cobalt</div>
-                <div class="theme-card-sub">${t("Sapphire Glow", "Lueur Saphir")}</div>
-              </div>
-              <div class="theme-card-option" onclick="setPortfolioTheme('theme-purple', this)">
-                <div class="theme-preview-dot swatch-purple"></div>
-                <div class="theme-card-name">Dark Velvet</div>
-                <div class="theme-card-sub">${t("Royal Amethyst", "Améthyste Royale")}</div>
-              </div>
-              <div class="theme-card-option" onclick="setPortfolioTheme('theme-emerald', this)">
-                <div class="theme-preview-dot swatch-emerald"></div>
-                <div class="theme-card-name">Deep Emerald</div>
-                <div class="theme-card-sub">${t("Cyber Matrix", "Matrice Cyber")}</div>
-              </div>
-              <div class="theme-card-option" onclick="setPortfolioTheme('theme-amber', this)">
-                <div class="theme-preview-dot swatch-amber"></div>
-                <div class="theme-card-name">Smoked Amber</div>
-                <div class="theme-card-sub">${t("Solar Bronze", "Bronze Solaire")}</div>
+              <div class="g2048-scores">
+                <div class="g2048-score-box">
+                  <span class="g2048-score-label">${t("SCORE", "SCORE")}</span>
+                  <span class="g2048-score-val" id="g2048-score">0</span>
+                </div>
+                <div class="g2048-score-box">
+                  <span class="g2048-score-label">${t("BEST", "MEILLEUR")}</span>
+                  <span class="g2048-score-val" id="g2048-best">0</span>
+                </div>
+                <button class="g2048-restart-btn" onclick="init2048()">🔄 ${t("New Game", "Nouveau")}</button>
               </div>
             </div>
-
-            <div class="settings-card-group">
-              <div class="settings-control-row">
-                <div class="settings-ctrl-text">
-                  <b>${t("Display Language", "Langue d'Affichage")}</b>
-                  <small>${t("Instant two-way translation between English and Français", "Bascule instantanée entre l'anglais et le français")}</small>
-                </div>
-                <button class="settings-btn-action" onclick="toggleLanguage()">${t("Switch (EN / FR)", "Basculer (EN / FR)")}</button>
+            <div class="g2048-board-wrap">
+              <div class="g2048-board" id="g2048-board"></div>
+              <div class="g2048-overlay" id="g2048-overlay" style="display:none;">
+                <div class="g2048-overlay-text" id="g2048-overlay-text"></div>
+                <div class="g2048-overlay-actions" id="g2048-overlay-actions"></div>
               </div>
-
-              <div class="settings-control-row">
-                <div class="settings-ctrl-text">
-                  <b>${t("Desktop Icons Size", "Taille des Icônes Bureau")}</b>
-                  <small>${t("Adjust size of desktop launcher tiles", "Ajuster la dimension des lanceurs du bureau")}</small>
-                </div>
-                <div style="display:flex; gap:8px;">
-                  <button class="settings-btn-action" onclick="changeIconSize('medium')">${t("Medium", "Moyennes")}</button>
-                  <button class="settings-btn-action" onclick="changeIconSize('large')">${t("Large", "Grandes")}</button>
-                </div>
-              </div>
+            </div>
+            <div class="g2048-controls-hint">
+              ${t("Use Arrow keys, WASD, or swipe to move tiles", "Utilisez les flèches, WASD ou glissez pour jouer")}
             </div>
           </div>
-
-          <!-- TAB 2: System Specifications -->
-          <div class="settings-tab-page" id="tab-system">
-            <div class="settings-tab-header">
-              <h2>${t("System Hardware & Environment", "Spécifications Système & Matériel")}</h2>
-              <p>${t("Virtual workstation specs and client runtime telemetry.", "Spécifications de la station de travail et télémétrie d'exécution.")}</p>
-            </div>
-            <div class="settings-specs-grid">
-              <div class="spec-tile">
-                <span class="spec-label">${t("Host System", "Système Hôte")}</span>
-                <span class="spec-value">Windows 11 Portfolio Edition (Build 22631)</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Processor Architecture", "Architecture Processeur")}</span>
-                <span class="spec-value">x86_64 Full-Stack Virtual Core</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Memory & Cache", "Mémoire & Cache")}</span>
-                <span class="spec-value">16.0 GB Virtual RAM · Redis L1 Cache</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Engine Runtime", "Moteur d'Exécution")}</span>
-                <span class="spec-value">V8 Chromium · Node.js 22 LTS · PHP 8.2</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Graphics Acceleration", "Accélération Graphique")}</span>
-                <span class="spec-value">Hardware Accelerated WebGL / CSS Compositor</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Geographic Node", "Nœud Géographique")}</span>
-                <span class="spec-value">Tangier, Morocco (35.7595° N, 5.8340° W)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 3: Developer Environment -->
-          <div class="settings-tab-page" id="tab-developer">
-            <div class="settings-tab-header">
-              <h2>${t("Developer Toolkit & Terminal Shell", "Outils Développeur & Terminal")}</h2>
-              <p>${t("Configuration for terminal environment, dev tools, and git profiles.", "Configuration du shell interactif, des dépendances et de l'environnement git.")}</p>
-            </div>
-            <div class="settings-card-group">
-              <div class="settings-control-row">
-                <div class="settings-ctrl-text">
-                  <b>${t("Interactive Windows Terminal", "Terminal PowerShell Interactif")}</b>
-                  <small>${t("Launch built-in PowerShell 7.4 environment with custom commands", "Lancer l'environnement PowerShell 7.4 intégré avec commandes personnalisées")}</small>
-                </div>
-                <button class="settings-btn-action" onclick="openApp('terminal')">${t("Launch Terminal", "Ouvrir Terminal")}</button>
-              </div>
-              <div class="settings-control-row">
-                <div class="settings-ctrl-text">
-                  <b>${t("Official GitHub Repository Profile", "Dépôt & Profil GitHub")}</b>
-                  <small>${t("Inspect open source projects, commits, and releases", "Consulter les projets open-source, commits et livrables")}</small>
-                </div>
-                <a href="https://github.com/Mfdalmaadi" target="_blank" rel="noreferrer" class="settings-btn-action" style="text-decoration:none;">↗ github.com/Mfdalmaadi</a>
-              </div>
-              <div class="settings-control-row">
-                <div class="settings-ctrl-text">
-                  <b>${t("Curriculum Vitae (PDF)", "Curriculum Vitae (PDF)")}</b>
-                  <small>${t("Verified engineering resume with complete stack breakdown", "CV d'ingénieur vérifié avec détail complet des compétences")}</small>
-                </div>
-                <button class="settings-btn-action" onclick="openApp('resume')">${t("View Resume", "Consulter le CV")}</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 4: Network & Telemetry -->
-          <div class="settings-tab-page" id="tab-network">
-            <div class="settings-tab-header">
-              <h2>${t("Network Status & Availability", "État Réseau & Disponibilité")}</h2>
-              <p>${t("Live connectivity, communication channels, and status.", "Connectivité temps réel, canaux de contact et statut.")}</p>
-            </div>
-            <div class="settings-specs-grid">
-              <div class="spec-tile">
-                <span class="spec-label">${t("Status", "Statut")}</span>
-                <span class="spec-value" style="color:#34d399;">● ${t("Online & Open to Work", "En ligne & Disponible")}</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Network Adapter", "Adaptateur")}</span>
-                <span class="spec-value">Tangier Fiber 5G Ultra-Low Latency</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Direct Messaging", "Messagerie Directe")}</span>
-                <span class="spec-value">maadimfdal@gmail.com</span>
-              </div>
-              <div class="spec-tile">
-                <span class="spec-label">${t("Phone / WhatsApp", "Téléphone / WhatsApp")}</span>
-                <span class="spec-value">+212 631 361 235</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 5: About System -->
-          <div class="settings-tab-page" id="tab-about_sys">
-            <div class="settings-tab-header">
-              <h2>${t("About Windows 11 Portfolio Edition", "À Propos de Windows 11 Portfolio")}</h2>
-              <p>${t("Architected and built by El Moufaddal Maadi.", "Conçu et développé par El Moufaddal Maadi.")}</p>
-            </div>
-            <div class="settings-card-group">
-              <div style="padding:14px 0; font-size:13px; line-height:1.6; color:#cbd5e1;">
-                <p><b>El Moufaddal Maadi</b> · Full-Stack Software Developer &amp; Automation Engineer based in Tangier, Morocco.</p>
-                <p style="margin-top:8px;">Education: Licence en Génie Informatique (HIGH-TECH Rabat) &amp; Technicien Spécialisé en Développement Web Full Stack (OFPPT NTIC Tanger).</p>
-                <p style="margin-top:8px; color:#94a3b8; font-size:11.5px;">Windows 11 Web Desktop OS · Version 24H2 · Engineered with pure JavaScript, HTML5 &amp; modern CSS3.</p>
-              </div>
-            </div>
-          </div>
-
-        </section>
+        </div>
       </div>
     `,
+    "win-games",
+  ],
+  settings: [
+    () => t("Settings — System & Preferences", "Paramètres — Système & Préférences"),
+    "⚙",
+    () => renderSettingsWindow(),
+    "win-settings",
   ],
   terminal: [
-    "Windows Terminal — PowerShell 7.4",
+    () => t("Windows Terminal — PowerShell 7.4", "Terminal Windows — PowerShell 7.4"),
     "›_",
     () => `
       <div class="term-wrap">
@@ -1535,10 +1441,10 @@ const apps = {
           <div class="term-welcome-line">
             <span class="term-cyan">Windows PowerShell 7.4</span> &nbsp;•&nbsp;
             <span class="term-muted">Portfolio OS v11.0</span> &nbsp;•&nbsp;
-            <span class="term-green">● Connected</span>
+            <span class="term-green">● ${t("Connected", "Connecté")}</span>
           </div>
           <div class="term-welcome-line term-muted" style="margin-bottom:14px;">
-            Type <span class="term-accent">help</span> for commands, or click a quick chip below.
+            ${t('Type <span class="term-accent">help</span> for commands, or click a quick chip below.', 'Tapez <span class="term-accent">help</span> pour les commandes, ou cliquez sur un raccourci ci-dessous.')}
           </div>
 
           <!-- Quick-command chips -->
@@ -1549,6 +1455,7 @@ const apps = {
             <button class="term-chip" onclick="termRun('experience')">experience</button>
             <button class="term-chip" onclick="termRun('education')">education</button>
             <button class="term-chip" onclick="termRun('certs')">certs</button>
+            <button class="term-chip" onclick="termRun('games')">games</button>
             <button class="term-chip" onclick="termRun('contact')">contact</button>
             <button class="term-chip" onclick="termRun('neofetch')">neofetch</button>
             <button class="term-chip term-chip-danger" onclick="termRun('clear')">clear</button>
@@ -1560,7 +1467,7 @@ const apps = {
             <span class="term-prompt-label">
               <span class="term-cyan">ElMoufaddal</span><span class="term-muted">@</span><span class="term-accent">Portfolio</span><span class="term-muted"> ~</span><span class="term-green"> ❯</span>
             </span>
-            <input class="term-input" id="term-input" autocomplete="off" autofocus placeholder="type a command..." aria-label="Terminal input">
+            <input class="term-input" id="term-input" autocomplete="off" autofocus placeholder="${t("type a command...", "tapez une commande...")}" aria-label="Terminal input">
           </form>
         </div>
       </div>
@@ -1569,7 +1476,7 @@ const apps = {
   ],
 
   bin: [
-    "Recycle Bin",
+    () => t("Recycle Bin", "Corbeille"),
     "♲",
     () => `
       <div style="text-align:center; padding: 60px 20px; color:#94a3b8;">
@@ -1622,7 +1529,7 @@ function openApp(name) {
   w.innerHTML = `
     <div class="bar">
       <b class="symbol">${appData[1]}</b>
-      <span>${appData[0]}</span>
+      <span>${typeof appData[0] === 'function' ? appData[0]() : appData[0]}</span>
       <div>
         <button class="min" title="Minimize">—</button>
         <button class="max" title="Maximize">□</button>
@@ -1633,6 +1540,13 @@ function openApp(name) {
   `;
 
   document.querySelector("#windows").append(w);
+  if (name === 'games') {
+    setTimeout(() => {
+      if (typeof initMinesweeper === 'function') initMinesweeper(msDifficulty || 'beginner');
+      if (typeof initWordle === 'function') initWordle(!wordleIsDaily);
+      if (typeof init2048 === 'function') init2048();
+    }, 50);
+  }
   w.onpointerdown = () => {
     w.style.zIndex = ++zIndexCounter;
     updateTaskbarIndicators();
@@ -1732,44 +1646,32 @@ function enableWindowDrag(w) {
    Interactive Terminal — New Redesigned Engine
    ------------------------------------------------------------ */
 const termReply = (cmd) => {
+  const cleanCmd = cmd.trim().toLowerCase();
+
+  if (cleanCmd === 'games' || cleanCmd === 'minesweeper' || cleanCmd === 'wordle') {
+    if (typeof openApp === 'function') openApp('games');
+    return `<span class="term-green">Launching Games Center...</span>`;
+  }
+  if (cleanCmd === 'settings') {
+    if (typeof openApp === 'function') openApp('settings');
+    return `<span class="term-green">Opening Settings...</span>`;
+  }
+  if (cleanCmd === 'about') {
+    if (typeof openApp === 'function') openApp('about');
+    return `<span class="term-green">Opening About Me...</span>`;
+  }
+
   const map = {
-    help: `<span class="term-green">Available commands:</span> <span class="term-accent">whoami</span> · <span class="term-accent">skills</span> · <span class="term-accent">projects</span> · <span class="term-accent">experience</span> · <span class="term-accent">education</span> · <span class="term-accent">certs</span> · <span class="term-accent">contact</span> · <span class="term-accent">neofetch</span> · <span class="term-accent">rust</span> · <span class="term-accent">date</span> · <span class="term-danger">clear</span>`,
+    help: `<span class="term-green">Available commands:</span> <span class="term-accent">whoami</span> · <span class="term-accent">skills</span> · <span class="term-accent">projects</span> · <span class="term-accent">experience</span> · <span class="term-accent">education</span> · <span class="term-accent">certs</span> · <span class="term-accent">games</span> · <span class="term-accent">contact</span> · <span class="term-accent">neofetch</span> · <span class="term-accent">settings</span> · <span class="term-accent">date</span> · <span class="term-danger">clear</span>`,
+    games: `<span class="term-green">Arcade Games:</span><br>• <b>Minesweeper</b> (Beginner, Intermediate, Expert)<br>• <b>Wordle</b> (Daily puzzle & Random play)<br><span class="term-muted">Type 'games' or click the Games icon on your desktop to play!</span>`,
     whoami: `<span class="term-cyan">El Moufaddal Maadi</span> — Full-Stack Developer & Automation Analyst<br><span class="term-muted">📍 Tangier, Boukhalef, Morocco · Open to full-time & remote opportunities</span>`,
-    skills: `<span class="term-green">Languages:</span> PHP, JavaScript (ES6+), Python, SQL, Java<br>
-<span class="term-green">Frontend:</span> React.js, HTML5, CSS3, Bootstrap, WordPress, Elementor<br>
-<span class="term-green">Backend:</span> Laravel, Node.js, Express.js, Spring Boot, FastAPI, REST API, MVC<br>
-<span class="term-green">Databases:</span> MySQL, MongoDB, Oracle · SQLAlchemy ORM<br>
-<span class="term-green">DevOps:</span> Git, GitHub, Docker, Postman<br>
-<span class="term-green">ML / AI:</span> Scikit-learn, SHAP, Random Forest`,
-    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[ON RESUME ✓]</span><br>
-<span class="term-cyan">2.</span> <b>THE GUIDE</b> — React · Laravel · MySQL · Interactive Maps <span class="term-green">[ON RESUME ✓]</span><br>
-<span class="term-cyan">3.</span> <b>FlowForge</b> — React Flow · NestJS · TypeScript · BullMQ · PostgreSQL <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">4.</span> <b>Sentinel</b> — React · Node.js · Python · Redis · Docker <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">5.</span> <b>Nexus ERP</b> — React · TypeScript · Laravel · PostgreSQL · Docker <span class="term-accent">[IN PROGRESS]</span><br>
-<span class="term-cyan">6.</span> <b>TaskFlow</b> — Laravel 12 · Sanctum · MySQL · Kanban · Docker <span class="term-accent">[IN PROGRESS]</span>`,
-    experience: `<span class="term-green">1.</span> <b>Web Media Networks</b> — Analyste Développeur · 08/2025–08/2026 · Tanger<br>
-<span class="term-muted">   → Email infrastructure automation, deliverability analysis, IP management</span><br>
-<span class="term-green">2.</span> <b>HD-Maroc</b> — Web Developer Intern · 04/2025–05/2025 · Tanger<br>
-<span class="term-muted">   → WordPress + Elementor coaching site, responsive delivery</span>`,
-    education: `<span class="term-cyan">1.</span> HIGH-TECH Rabat — <b>Licence Génie Informatique</b> · 2025–2026<br>
-<span class="term-cyan">2.</span> OFPPT ISTA NTIC Tanger — <b>Web Full-Stack Technician</b> · 2023–2025<br>
-<span class="term-cyan">3.</span> FPL Larache — Sciences Physiques SMP · 2022–2023<br>
-<span class="term-cyan">4.</span> Lycée Mansour Dahbi — <b>Baccalauréat Sciences Physiques</b> · 2022`,
-    certs: `<span class="term-green">✓</span> <b>SQL (Advanced)</b> — HackerRank (c285d3c495a1)<br>
-<span class="term-green">✓</span> <b>Frontend Developer (React)</b> — HackerRank (93085b7dd1b4)<br>
-<span class="term-green">✓</span> <b>Java (Basic)</b> — HackerRank (26be404149cd)<br>
-<span class="term-green">✓</span> <b>SQL</b> — 365 Data Science (CC-4BABD03D13)<br>
-<span class="term-green">✓</span> <b>Python Essentials 1</b> — Cisco / Credly<br>
-<span class="term-green">✓</span> <b>Computer Hardware Basics</b> — Cisco / Credly<br>
-<span class="term-green">✓</span> <b>Soft Skills</b> — efe Maroc`,
-    contact: `<span class="term-cyan">Email:</span> maadimfdal@gmail.com<br>
-<span class="term-cyan">Phone:</span> +212 631 361 235<br>
-<span class="term-cyan">GitHub:</span> github.com/Mfdalmaadi<br>
-<span class="term-cyan">LinkedIn:</span> El Moufaddal Maadi<br>
-<span class="term-cyan">WhatsApp:</span> +212 631 361 235`,
-    rust: `<span class="term-muted">🚬</span> <i>"Time is a flat circle. Everything we've ever done or will do, we're gonna do over and over and over again forever."</i><br><span class="term-muted">— Rust Cohle, True Detective</span>`,
-    neofetch: `<span class="term-cyan">
-   ████████████████    OS:</span> <span class="term-green">Windows 11 Portfolio Edition</span>
+    skills: `<span class="term-green">Languages:</span> PHP, JavaScript (ES6+), Python, SQL, Java<br><span class="term-green">Frontend:</span> React.js, HTML5, CSS3, Bootstrap, WordPress, Elementor<br><span class="term-green">Backend:</span> Laravel, Node.js, Express.js, Spring Boot, FastAPI, REST API, MVC<br><span class="term-green">Databases:</span> MySQL, MongoDB, Oracle · SQLAlchemy ORM<br><span class="term-green">DevOps:</span> Git, GitHub, Docker, Postman<br><span class="term-green">ML / AI:</span> Scikit-learn, SHAP, Random Forest`,
+    projects: `<span class="term-cyan">1.</span> <b>MedPredict AI</b> — FastAPI · React · Scikit-learn · SHAP · MySQL <span class="term-green">[LIVE ✓]</span><br><span class="term-cyan">2.</span> <b>THE GUIDE</b> — React · Laravel · MySQL · Interactive Maps <span class="term-green">[LIVE ✓]</span><br><span class="term-cyan">3.</span> <b>FlowForge</b> — React Flow · NestJS · TypeScript · BullMQ · PostgreSQL <span class="term-accent">[IN PROGRESS]</span><br><span class="term-cyan">4.</span> <b>Sentinel</b> — React · Node.js · Python · Redis · Docker <span class="term-accent">[IN PROGRESS]</span><br><span class="term-cyan">5.</span> <b>Nexus ERP</b> — React · TypeScript · Laravel · PostgreSQL · Docker <span class="term-accent">[IN PROGRESS]</span><br><span class="term-cyan">6.</span> <b>TaskFlow</b> — Laravel 12 · Sanctum · MySQL · Kanban · Docker <span class="term-accent">[IN PROGRESS]</span>`,
+    experience: `<span class="term-green">1.</span> <b>Web Media Networks</b> — Analyste Développeur · 08/2025–08/2026 · Tanger<br><span class="term-muted">   → Email infrastructure automation, deliverability analysis, IP management</span><br><span class="term-green">2.</span> <b>HD-Maroc</b> — Web Developer Intern · 04/2025–05/2025 · Tanger<br><span class="term-muted">   → WordPress + Elementor coaching site, responsive delivery</span>`,
+    education: `<span class="term-cyan">1.</span> HIGH-TECH Rabat — <b>Licence Génie Informatique</b> · 2025–2026<br><span class="term-cyan">2.</span> OFPPT ISTA NTIC Tanger — <b>Web Full-Stack Technician</b> · 2023–2025<br><span class="term-cyan">3.</span> FPL Larache — Sciences Physiques SMP · 2022–2023<br><span class="term-cyan">4.</span> Lycée Mansour Dahbi — <b>Baccalauréat Sciences Physiques</b> · 2022`,
+    certs: `<span class="term-green">✓</span> <b>SQL (Advanced)</b> — HackerRank<br><span class="term-green">✓</span> <b>Frontend Developer (React)</b> — HackerRank<br><span class="term-green">✓</span> <b>Java (Basic)</b> — HackerRank<br><span class="term-green">✓</span> <b>SQL</b> — 365 Data Science<br><span class="term-green">✓</span> <b>Python Essentials 1</b> — Cisco / Credly<br><span class="term-green">✓</span> <b>Computer Hardware Basics</b> — Cisco / Credly<br><span class="term-green">✓</span> <b>Soft Skills</b> — efe Maroc`,
+    contact: `<span class="term-cyan">Email:</span> maadimfdal@gmail.com<br><span class="term-cyan">Phone:</span> +212 631 361 235<br><span class="term-cyan">GitHub:</span> github.com/Mfdalmaadi<br><span class="term-cyan">LinkedIn:</span> linkedin.com/in/el-moufaddal-maadi<br><span class="term-cyan">WhatsApp:</span> +212 631 361 235`,
+    neofetch: `<span class="term-cyan">   ████████████████    OS:</span> <span class="term-green">MFDAL-OS v2.0 (Windows 11 Portfolio Edition)</span>
 <span class="term-cyan">  ████████████████    Host:</span> El Moufaddal Maadi
 <span class="term-cyan">  ████    ████████    Vibe:</span> Rust Cohle Noir
 <span class="term-cyan">  ████    ████████    Location:</span> Tangier, Boukhalef, Morocco
@@ -1780,7 +1682,7 @@ const termReply = (cmd) => {
     date: `<span class="term-green">${new Date().toLocaleString()}</span>`,
   };
   return (
-    map[cmd] ??
+    map[cleanCmd] ??
     `<span class="term-danger">command not found:</span> <b>${cmd}</b> — type <span class="term-accent">help</span> for available commands.`
   );
 };
@@ -2131,9 +2033,9 @@ if (desktopSurface && selectionBox) {
 /* ------------------------------------------------------------
    Language Switching (EN / FR)
    ------------------------------------------------------------ */
-function toggleLanguage() {
-  fr = !fr;
+function applyTranslations() {
   const langBtn = document.getElementById("lang");
+  const langMobile = document.getElementById("lang-mobile");
   const trayLang = document.getElementById("tray-lang");
   const subtitle = document.getElementById("subtitle");
   const heroAbout = document.getElementById("hero-about-text");
@@ -2141,18 +2043,42 @@ function toggleLanguage() {
   const heroCv = document.getElementById("hero-cv-text");
 
   if (langBtn) langBtn.textContent = fr ? "EN" : "FR";
+  if (langMobile) langMobile.textContent = fr ? "EN" : "FR";
   if (trayLang) trayLang.textContent = fr ? "FRA" : "ENG";
 
   if (subtitle) {
     subtitle.textContent = fr
-      ? "DÉVELOPPEUR FULL-STACK • AUTOMATISATION & INFRASTRUCTURE • INGÉNIERIE LOGICIELLE"
-      : "FULL-STACK DEVELOPER • AUTOMATION & INFRASTRUCTURE • SOFTWARE ENGINEER";
+      ? "DÉVELOPPEUR FULL-STACK"
+      : "FULL-STACK DEVELOPER";
   }
 
   if (heroAbout) heroAbout.textContent = fr ? "À Propos" : "About Me";
-  if (heroProjects)
-    heroProjects.textContent = fr ? "Voir Projets" : "Explore Projects";
+  if (heroProjects) heroProjects.textContent = fr ? "Voir Projets" : "Explore Projects";
   if (heroCv) heroCv.textContent = fr ? "CV (PDF)" : "Resume (PDF)";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const enText = el.getAttribute("data-i18n-en");
+    const frText = el.getAttribute("data-i18n-fr");
+    if (fr && frText) el.textContent = frText;
+    else if (!fr && enText) el.textContent = enText;
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder-en]").forEach((el) => {
+    const enPh = el.getAttribute("data-i18n-placeholder-en");
+    const frPh = el.getAttribute("data-i18n-placeholder-fr");
+    if (fr && frPh) el.setAttribute("placeholder", frPh);
+    else if (!fr && enPh) el.setAttribute("placeholder", enPh);
+  });
+
+  if (typeof updateClock === 'function') updateClock();
+  if (typeof renderCalendar === 'function') renderCalendar();
+}
+
+function toggleLanguage() {
+  fr = !fr;
+  try { localStorage.setItem("mfdal_os_lang", fr ? "fr" : "en"); } catch (e) {}
+
+  applyTranslations();
 
   document.querySelectorAll(".window").forEach((win) => {
     const appName = win.dataset.name;
@@ -2162,9 +2088,7 @@ function toggleLanguage() {
     win.remove();
     if (appName) {
       openApp(appName);
-      const reOpened = document.querySelector(
-        `.window[data-name="${appName}"]`,
-      );
+      const reOpened = document.querySelector(`.window[data-name="${appName}"]`);
       if (reOpened) {
         if (isMax) reOpened.classList.add("max");
         reOpened.style.left = l;
@@ -2213,7 +2137,7 @@ function renderCalendar() {
   if (!grid) return;
   const d = new Date();
   const curDay = d.getDate();
-  const daysHeader = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const daysHeader = fr ? ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"] : ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
   let html = daysHeader
     .map((dh) => `<div class="cal-head">${dh}</div>`)
@@ -2252,7 +2176,7 @@ if (bootScreen) {
   }, 800);
 }
 
-// Clean desktop on boot per user request: "the about me window dont make a popup at first"
+// Desktop boot: welcome toast + auto-open About Me + restore language
 setTimeout(() => {
   showToast(
     t(
@@ -2263,6 +2187,22 @@ setTimeout(() => {
     "El Moufaddal Maadi",
   );
 }, 1200);
+
+try {
+  const welcomeEnabled = typeof getSetting === 'function' ? getSetting('welcome_on_startup', true) : true;
+  if (!hasShownStartupWelcome && welcomeEnabled) {
+    hasShownStartupWelcome = true;
+    setTimeout(() => {
+      if (typeof openApp === 'function') openApp('about');
+    }, 900);
+  }
+} catch (err) { console.warn('Startup welcome error:', err); }
+
+try {
+  const savedLang = localStorage.getItem('mfdal_os_lang');
+  if (savedLang === 'fr' && !fr) { fr = true; if (typeof applyTranslations === 'function') applyTranslations(); }
+  else if (savedLang === 'en' && fr) { fr = false; if (typeof applyTranslations === 'function') applyTranslations(); }
+} catch (e) {}
 
 /* ------------------------------------------------------------
    Interactive Theme Management (Dark Noir, Blue, Purple, White)
@@ -2344,4 +2284,790 @@ function switchSettingsTab(tabName, btnElement) {
   document.querySelectorAll(".settings-tab-page").forEach(p => p.classList.remove("active"));
   const target = document.getElementById("tab-" + tabName);
   if (target) target.classList.add("active");
+}
+
+
+
+// ==========================================
+// SETTINGS WINDOW RENDERER & LOGIC
+// ==========================================
+let currentSettingsTab = 'general';
+
+function switchSettingsTab(tabName) {
+  currentSettingsTab = tabName;
+  document.querySelectorAll('.settings-nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.settings-panel').forEach(panel => {
+    panel.style.display = panel.id === `settings-panel-${tabName}` ? 'block' : 'none';
+  });
+}
+
+function renderSettingsWindow() {
+  const welcomeChecked = getSetting('welcome_on_startup', true) ? 'checked' : '';
+  const iconsChecked = getSetting('show_desktop_icons', true) ? 'checked' : '';
+  const motionChecked = getSetting('reduce_motion', false) ? 'checked' : '';
+  return `
+    <div class="settings-container">
+      <aside class="settings-sidebar">
+        <div class="settings-sidebar-header">
+          <span class="settings-icon">⚙</span>
+          <h2>${t("Settings", "Paramètres")}</h2>
+        </div>
+        <nav class="settings-nav">
+          <button class="settings-nav-item ${currentSettingsTab === 'general' ? 'active' : ''}" data-tab="general" onclick="switchSettingsTab('general')">
+            <span class="nav-icon">🛠</span> ${t("General", "Général")}
+          </button>
+          <button class="settings-nav-item ${currentSettingsTab === 'personalization' ? 'active' : ''}" data-tab="personalization" onclick="switchSettingsTab('personalization')">
+            <span class="nav-icon">🎨</span> ${t("Personalization", "Personnalisation")}
+          </button>
+          <button class="settings-nav-item ${currentSettingsTab === 'desktop' ? 'active' : ''}" data-tab="desktop" onclick="switchSettingsTab('desktop')">
+            <span class="nav-icon">🖥</span> ${t("Desktop", "Bureau")}
+          </button>
+          <button class="settings-nav-item ${currentSettingsTab === 'accessibility' ? 'active' : ''}" data-tab="accessibility" onclick="switchSettingsTab('accessibility')">
+            <span class="nav-icon">♿</span> ${t("Accessibility", "Accessibilité")}
+          </button>
+          <button class="settings-nav-item ${currentSettingsTab === 'about' ? 'active' : ''}" data-tab="about" onclick="switchSettingsTab('about')">
+            <span class="nav-icon">ℹ</span> ${t("About", "À Propos")}
+          </button>
+        </nav>
+      </aside>
+      <main class="settings-content">
+        <div class="settings-panel" id="settings-panel-general" style="display: ${currentSettingsTab === 'general' ? 'block' : 'none'};">
+          <h3 class="settings-section-title">${t("General Settings", "Paramètres Généraux")}</h3>
+          <p class="settings-section-desc">${t("Manage startup behavior, language, and system preferences.", "Gérez le comportement au démarrage, la langue et les préférences système.")}</p>
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-title">${t("Show welcome window on startup", "Fenêtre de bienvenue au démarrage")}</span>
+                <span class="settings-item-desc">${t("Automatically opens the About Me profile on every page load.", "Ouvre automatiquement le profil À Propos à chaque chargement.")}</span>
+              </div>
+              <label class="switch"><input type="checkbox" ${welcomeChecked} onchange="toggleSettingWelcome(this.checked)"><span class="slider"></span></label>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-title">${t("Display Language", "Langue d'Affichage")}</span>
+                <span class="settings-item-desc">${t("Toggle between English and French interface.", "Basculer entre l'interface anglaise et française.")}</span>
+              </div>
+              <button class="settings-btn-action" onclick="toggleLanguage()">${t("Switch (EN / FR)", "Basculer (EN / FR)")}</button>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-title">${t("Reset Preferences", "Réinitialiser les Préférences")}</span>
+                <span class="settings-item-desc">${t("Restore all default settings.", "Restaure tous les paramètres par défaut.")}</span>
+              </div>
+              <button class="settings-btn-action btn-danger" onclick="resetAllPreferences()">${t("Reset to Defaults", "Réinitialiser")}</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-panel" id="settings-panel-personalization" style="display: ${currentSettingsTab === 'personalization' ? 'block' : 'none'};">
+          <h3 class="settings-section-title">${t("Personalization & Themes", "Personnalisation & Thèmes")}</h3>
+          <p class="settings-section-desc">${t("Select one of the 5 curated OS aesthetics.", "Sélectionnez l'une des 5 esthétiques du système.")}</p>
+          <div class="settings-group">
+            <div class="theme-picker-grid">
+              <div class="theme-tile ${getActiveTheme() === 'noir' ? 'active' : ''}" onclick="switchTheme('noir')">
+                <div class="theme-preview noir-preview"></div>
+                <span class="theme-tile-name">Obsidian Noir</span>
+              </div>
+              <div class="theme-tile ${getActiveTheme() === 'blue' ? 'active' : ''}" onclick="switchTheme('blue')">
+                <div class="theme-preview blue-preview"></div>
+                <span class="theme-tile-name">Midnight Cobalt</span>
+              </div>
+              <div class="theme-tile ${getActiveTheme() === 'purple' ? 'active' : ''}" onclick="switchTheme('purple')">
+                <div class="theme-preview purple-preview"></div>
+                <span class="theme-tile-name">Dark Velvet</span>
+              </div>
+              <div class="theme-tile ${getActiveTheme() === 'emerald' ? 'active' : ''}" onclick="switchTheme('emerald')">
+                <div class="theme-preview emerald-preview"></div>
+                <span class="theme-tile-name">Deep Emerald</span>
+              </div>
+              <div class="theme-tile ${getActiveTheme() === 'amber' ? 'active' : ''}" onclick="switchTheme('amber')">
+                <div class="theme-preview amber-preview"></div>
+                <span class="theme-tile-name">Smoked Amber</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-panel" id="settings-panel-desktop" style="display: ${currentSettingsTab === 'desktop' ? 'block' : 'none'};">
+          <h3 class="settings-section-title">${t("Desktop Settings", "Paramètres du Bureau")}</h3>
+          <p class="settings-section-desc">${t("Configure desktop icons visibility.", "Configurez la visibilité des icônes du bureau.")}</p>
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-title">${t("Show Desktop Icons", "Afficher les icônes du bureau")}</span>
+                <span class="settings-item-desc">${t("Toggle app shortcut icons on the desktop workspace.", "Affiche ou masque les raccourcis d'applications sur le bureau.")}</span>
+              </div>
+              <label class="switch"><input type="checkbox" ${iconsChecked} onchange="toggleDesktopIconsVisible(this.checked)"><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="settings-panel" id="settings-panel-accessibility" style="display: ${currentSettingsTab === 'accessibility' ? 'block' : 'none'};">
+          <h3 class="settings-section-title">${t("Accessibility", "Accessibilité")}</h3>
+          <p class="settings-section-desc">${t("Motion and focus controls for enhanced ergonomics.", "Contrôles de mouvement et de mise au point.")}</p>
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-title">${t("Reduce Motion", "Réduire les animations")}</span>
+                <span class="settings-item-desc">${t("Minimize window transitions and animation effects.", "Minimise les transitions et effets d'animation.")}</span>
+              </div>
+              <label class="switch"><input type="checkbox" ${motionChecked} onchange="toggleReduceMotion(this.checked)"><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="settings-panel" id="settings-panel-about" style="display: ${currentSettingsTab === 'about' ? 'block' : 'none'};">
+          <h3 class="settings-section-title">${t("About MFDAL-OS", "À Propos de MFDAL-OS")}</h3>
+          <div class="settings-group">
+            <div class="about-sys-spec">
+              <div class="spec-row"><span class="spec-label">${t("Edition", "Édition")}</span><span class="spec-val">MFDAL-OS 2.0 (Windows 11 Portfolio)</span></div>
+              <div class="spec-row"><span class="spec-label">${t("Developer", "Développeur")}</span><span class="spec-val">El Moufaddal Maadi</span></div>
+              <div class="spec-row"><span class="spec-label">${t("Role", "Rôle")}</span><span class="spec-val">Full-Stack Developer & Automation Analyst</span></div>
+              <div class="spec-row"><span class="spec-label">${t("Location", "Localisation")}</span><span class="spec-val">Tangier, Morocco</span></div>
+              <div class="spec-row"><span class="spec-label">${t("Architecture", "Architecture")}</span><span class="spec-val">Vanilla JS · CSS3 Glassmorphism</span></div>
+            </div>
+            <div style="margin-top:16px;text-align:right;">
+              <button class="settings-btn-action" onclick="openApp('about')">👤 ${t("Open Full Profile", "Ouvrir le Profil")}</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  `;
+}
+
+function getActiveTheme() {
+  if (document.body.classList.contains('theme-blue')) return 'blue';
+  if (document.body.classList.contains('theme-purple')) return 'purple';
+  if (document.body.classList.contains('theme-emerald')) return 'emerald';
+  if (document.body.classList.contains('theme-amber')) return 'amber';
+  return 'noir';
+}
+
+function switchTheme(theme) {
+  if (typeof setPortfolioTheme === 'function') {
+    setPortfolioTheme('theme-' + theme);
+  } else {
+    document.body.classList.remove('theme-noir','theme-blue','theme-purple','theme-emerald','theme-amber');
+    document.body.classList.add('theme-' + theme);
+    localStorage.setItem('mfdal_active_theme', 'theme-' + theme);
+  }
+  const win = document.querySelector('.window[data-name="settings"]');
+  if (win) { const b = win.querySelector('.content'); if (b) b.innerHTML = renderSettingsWindow(); }
+}
+
+function getSetting(key, defVal) {
+  try { const v = localStorage.getItem('mfdal_setting_' + key); return v === null ? defVal : JSON.parse(v); }
+  catch (e) { return defVal; }
+}
+function setSetting(key, val) {
+  try { localStorage.setItem('mfdal_setting_' + key, JSON.stringify(val)); }
+  catch (e) {}
+}
+function toggleSettingWelcome(checked) { setSetting('welcome_on_startup', checked); }
+function toggleDesktopIconsVisible(checked) {
+  setSetting('show_desktop_icons', checked);
+  const g = document.getElementById('app-icons-grid');
+  if (g) g.style.display = checked ? '' : 'none';
+}
+function toggleReduceMotion(checked) {
+  setSetting('reduce_motion', checked);
+  document.body.classList.toggle('reduced-motion', checked);
+}
+function resetAllPreferences() {
+  if (!confirm(t('Reset all settings to defaults?', 'Réinitialiser tous les paramètres ?'))) return;
+  ['welcome_on_startup','show_desktop_icons','reduce_motion'].forEach(k => localStorage.removeItem('mfdal_setting_' + k));
+  localStorage.removeItem('mfdal_wordle_state');
+  localStorage.removeItem('mfdal_active_theme');
+  localStorage.removeItem('mfdal_2048_best');
+  document.body.classList.remove('reduced-motion');
+  const g = document.getElementById('app-icons-grid'); if (g) g.style.display = '';
+  switchTheme('noir');
+  const w = document.querySelector('.window[data-name="settings"]');
+  if (w) { const b = w.querySelector('.content'); if (b) b.innerHTML = renderSettingsWindow(); }
+  showToast(t('Settings reset to defaults.', 'Paramètres réinitialisés.'), '⚙');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!getSetting('show_desktop_icons', true)) { const g = document.getElementById('app-icons-grid'); if (g) g.style.display = 'none'; }
+  const prefRed = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (getSetting('reduce_motion', prefRed)) document.body.classList.add('reduced-motion');
+});
+
+// Single global keyboard listener for Games (Wordle + 2048)
+if (!window.__mfdalGamesKeyListenerAttached) {
+  window.__mfdalGamesKeyListenerAttached = true;
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+
+    const gw = document.querySelector('.window[data-name="games"]');
+    if (!gw || gw.style.display === 'none') return;
+
+    const wordleView = document.getElementById('wordle-view');
+    const g2048View = document.getElementById('g2048-view');
+
+    if (wordleView && wordleView.style.display !== 'none') {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleWordleKey('ENTER');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleWordleKey('BACK');
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        handleWordleKey(e.key.toUpperCase());
+      }
+    } else if (g2048View && g2048View.style.display !== 'none') {
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowUp' || k === 'w') { e.preventDefault(); move2048('up'); }
+      else if (e.key === 'ArrowDown' || k === 's') { e.preventDefault(); move2048('down'); }
+      else if (e.key === 'ArrowLeft' || k === 'a') { e.preventDefault(); move2048('left'); }
+      else if (e.key === 'ArrowRight' || k === 'd') { e.preventDefault(); move2048('right'); }
+    }
+  });
+}
+
+// ==========================================
+// GAMES ENGINE: MINESWEEPER, WORDLE & 2048
+// ==========================================
+function switchGameTab(tab) {
+  currentGameTab = tab;
+  document.querySelectorAll('.games-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.games-view').forEach(v => { v.classList.remove('active'); v.style.display = 'none'; });
+  const ab = document.getElementById('tab-' + tab + '-btn');
+  const av = document.getElementById(tab + '-view');
+  if (ab) ab.classList.add('active');
+  if (av) { av.classList.add('active'); av.style.display = 'block'; }
+}
+
+// ------------------------------------------
+// MINESWEEPER
+// ------------------------------------------
+let msDifficulty='beginner', msRows=9, msCols=9, msMines=10;
+let msBoard=[], msRevealed=[], msFlagged=[];
+let msGameOver=false, msTimer=0, msTimerInterval=null, msFirstClick=true, msFlagMode=false;
+const msConfigs={beginner:{rows:9,cols:9,mines:10},intermediate:{rows:16,cols:16,mines:40},expert:{rows:16,cols:30,mines:99}};
+
+function initMinesweeper(diff) {
+  if (diff) msDifficulty = diff;
+  const cfg = msConfigs[msDifficulty] || msConfigs.beginner;
+  msRows = cfg.rows; msCols = cfg.cols; msMines = cfg.mines;
+  msGameOver = false; msFirstClick = true; msTimer = 0;
+  clearInterval(msTimerInterval); msTimerInterval = null;
+  document.querySelectorAll('.ms-diff-btn').forEach(b => b.classList.remove('active'));
+  const ab = Array.from(document.querySelectorAll('.ms-diff-btn')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(msDifficulty));
+  if (ab) ab.classList.add('active');
+  const fe = document.getElementById('ms-face'); if (fe) fe.textContent = '😊';
+  const te = document.getElementById('ms-timer'); if (te) te.textContent = '000';
+  msBoard = Array(msRows).fill(null).map(() => Array(msCols).fill(0));
+  msRevealed = Array(msRows).fill(null).map(() => Array(msCols).fill(false));
+  msFlagged = Array(msRows).fill(null).map(() => Array(msCols).fill(false));
+  updateMsMineCount();
+  renderMsBoard();
+}
+function restartMinesweeper() { initMinesweeper(msDifficulty); }
+function toggleMinesweeperFlagMode() {
+  msFlagMode = !msFlagMode;
+  const btn = document.getElementById('ms-flag-toggle');
+  if (btn) {
+    btn.classList.toggle('active', msFlagMode);
+    btn.textContent = msFlagMode ? '🚩 ' + t('Flag Mode: ON', 'Mode Drapeau : OUI') : '🚩 ' + t('Flag Mode: OFF', 'Mode Drapeau : NON');
+  }
+}
+function updateMsMineCount() {
+  let fc = 0;
+  for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) if (msFlagged[r] && msFlagged[r][c]) fc++;
+  const rem = msMines - fc;
+  const el = document.getElementById('ms-mine-count');
+  if (el) { const s = rem < 0 ? '-' : ''; el.textContent = s + String(Math.min(999, Math.abs(rem))).padStart(3, '0'); }
+}
+function startMsTimer() {
+  if (msTimerInterval) return;
+  msTimerInterval = setInterval(() => {
+    msTimer++;
+    const te = document.getElementById('ms-timer');
+    if (te) te.textContent = String(Math.min(999, msTimer)).padStart(3, '0');
+  }, 1000);
+}
+function placeMines(fr_, fc_) {
+  let placed = 0;
+  while (placed < msMines) {
+    const r = Math.floor(Math.random() * msRows), c = Math.floor(Math.random() * msCols);
+    if (Math.abs(r - fr_) <= 1 && Math.abs(c - fc_) <= 1) continue;
+    if (msBoard[r][c] === 'M') continue;
+    msBoard[r][c] = 'M'; placed++;
+  }
+  for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) {
+    if (msBoard[r][c] === 'M') continue;
+    let n = 0;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < msRows && nc >= 0 && nc < msCols && msBoard[nr][nc] === 'M') n++;
+    }
+    msBoard[r][c] = n;
+  }
+}
+function renderMsBoard() {
+  const grid = document.getElementById('ms-grid'); if (!grid) return;
+  grid.style.gridTemplateColumns = `repeat(${msCols}, 28px)`;
+  grid.style.gridTemplateRows = `repeat(${msRows}, 28px)`;
+  grid.innerHTML = '';
+  for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'ms-cell'; cell.dataset.r = r; cell.dataset.c = c;
+    const rr = r, cc = c;
+    cell.addEventListener('click', () => { if (msFlagMode) handleMsRightClick(rr, cc); else handleMsLeftClick(rr, cc); });
+    cell.addEventListener('contextmenu', e => { e.preventDefault(); handleMsRightClick(rr, cc); });
+    grid.appendChild(cell);
+  }
+}
+function handleMsLeftClick(r, c) {
+  if (msGameOver || msFlagged[r][c] || msRevealed[r][c]) return;
+  if (msFirstClick) { msFirstClick = false; placeMines(r, c); startMsTimer(); }
+  if (msBoard[r][c] === 'M') {
+    msGameOver = true; clearInterval(msTimerInterval); msTimerInterval = null;
+    const fe = document.getElementById('ms-face'); if (fe) fe.textContent = '😵';
+    revealAllMines(r, c); return;
+  }
+  revealCell(r, c); checkMsWin();
+}
+function handleMsRightClick(r, c) {
+  if (msGameOver || msRevealed[r][c]) return;
+  msFlagged[r][c] = !msFlagged[r][c]; updateMsMineCount();
+  const cell = document.querySelector(`.ms-cell[data-r="${r}"][data-c="${c}"]`);
+  if (cell) { cell.classList.toggle('flagged', msFlagged[r][c]); cell.textContent = msFlagged[r][c] ? '🚩' : ''; }
+}
+function revealCell(r, c) {
+  if (r < 0 || r >= msRows || c < 0 || c >= msCols) return;
+  if (msRevealed[r][c] || msFlagged[r][c]) return;
+  msRevealed[r][c] = true;
+  const cell = document.querySelector(`.ms-cell[data-r="${r}"][data-c="${c}"]`); if (!cell) return;
+  cell.classList.add('revealed'); const val = msBoard[r][c];
+  if (val > 0) { cell.textContent = val; cell.dataset.val = val; }
+  else if (val === 0) { for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr !== 0 || dc !== 0) revealCell(r + dr, c + dc); }
+}
+function revealAllMines(hr, hc) {
+  for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) {
+    const cell = document.querySelector(`.ms-cell[data-r="${r}"][data-c="${c}"]`); if (!cell) continue;
+    if (msBoard[r][c] === 'M' && !msFlagged[r][c]) {
+      cell.classList.add('revealed', 'mine'); cell.textContent = '💣';
+      if (r === hr && c === hc) cell.classList.add('mine-hit');
+    } else if (msFlagged[r][c] && msBoard[r][c] !== 'M') {
+      cell.classList.add('revealed', 'mine-wrong'); cell.textContent = '❌';
+    }
+  }
+}
+function checkMsWin() {
+  let u = 0;
+  for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) if (msBoard[r][c] !== 'M' && !msRevealed[r][c]) u++;
+  if (u === 0) {
+    msGameOver = true; clearInterval(msTimerInterval); msTimerInterval = null;
+    const fe = document.getElementById('ms-face'); if (fe) fe.textContent = '😎';
+    for (let r = 0; r < msRows; r++) for (let c = 0; c < msCols; c++) if (msBoard[r][c] === 'M' && !msFlagged[r][c]) handleMsRightClick(r, c);
+  }
+}
+
+// ------------------------------------------
+// WORDLE (Real English 5-letter words)
+// ------------------------------------------
+const WORDLE_ANSWERS = [
+  "ABOUT","ABOVE","ACTOR","ACUTE","ADMIT","ADOPT","ADULT","AFTER","AGAIN","AGENT",
+  "AGREE","AHEAD","ALARM","ALBUM","ALERT","ALIKE","ALIVE","ALLOW","ALONE","ALONG",
+  "ALTER","AMONG","ANGER","ANGLE","ANGRY","APART","APPLE","APPLY","ARENA","ARGUE",
+  "ARISE","ARRAY","ASIDE","ASSET","AUDIO","AUDIT","AVOID","AWARD","AWARE","BADLY",
+  "BAKER","BASES","BASIC","BASIS","BEACH","BEGAN","BEGIN","BEGUN","BEING","BELOW",
+  "BENCH","BILLY","BIRTH","BLACK","BLAME","BLIND","BLOCK","BLOOD","BOARD","BOOST",
+  "BOOTH","BOUND","BRAIN","BRAND","BREAD","BREAK","BREED","BRIEF","BRING","BROAD",
+  "BROKE","BROWN","BUILD","BUILT","BUYER","CABLE","CALIF","CARRY","CATCH","CAUSE",
+  "CHAIN","CHAIR","CHART","CHASE","CHEAP","CHECK","CHEST","CHIEF","CHILD","CHINA",
+  "CHOSE","CIVIL","CLAIM","CLASS","CLEAN","CLEAR","CLICK","CLOCK","CLOSE","CLOUD",
+  "COACH","COAST","COULD","COUNT","COURT","COVER","CRAFT","CRASH","CREAM","CRIME",
+  "CROSS","CROWD","CROWN","CURVE","CYCLE","DAILY","DANCE","DATED","DEALT","DEATH",
+  "DEBUT","DELAY","DEPTH","DOING","DOUBT","DOZEN","DRAFT","DRAMA","DRAWN","DREAM",
+  "DRESS","DRINK","DRIVE","DROVE","DYING","EAGER","EARLY","EARTH","EIGHT","ELITE",
+  "EMPTY","ENEMY","ENJOY","ENTER","ENTRY","EQUAL","ERROR","EVENT","EVERY","EXACT",
+  "EXIST","EXTRA","FAITH","FALSE","FAULT","FIBER","FIELD","FIFTH","FIFTY","FIGHT",
+  "FINAL","FIRST","FIXED","FLASH","FLEET","FLOOR","FLUID","FOCUS","FORCE","FORTH",
+  "FORTY","FORUM","FOUND","FRAME","FRANK","FRAUD","FRESH","FRONT","FRUIT","FULLY",
+  "FUNNY","GIANT","GIVEN","GLASS","GLOBE","GOING","GRACE","GRADE","GRAND","GRANT",
+  "GRASS","GREAT","GREEN","GROSS","GROUP","GROWN","GUARD","GUESS","GUEST","GUIDE",
+  "HAPPY","HARRY","HEART","HEAVY","HENCE","HENRY","HORSE","HOTEL","HOUSE","HUMAN",
+  "IDEAL","IMAGE","INDEX","INNER","INPUT","ISSUE","JAPAN","JIMMY","JOINT","JONES",
+  "JUDGE","KNOWN","LABEL","LARGE","LASER","LATER","LAUGH","LAYER","LEARN","LEASE",
+  "LEAST","LEAVE","LEGAL","LEVEL","LEWIS","LIGHT","LIMIT","LINKS","LIVES","LOCAL",
+  "LOGIC","LOOSE","LOWER","LUCKY","LUNCH","LYING","MAGIC","MAJOR","MAKER","MARCH",
+  "MARIA","MATCH","MAYBE","MAYOR","MEANT","MEDIA","METAL","MIGHT","MINOR","MINUS",
+  "MIXED","MODEL","MONEY","MONTH","MORAL","MOTOR","MOUNT","MOUSE","MOUTH","MOVIE",
+  "MUSIC","NEEDS","NEVER","NEWLY","NIGHT","NOISE","NORTH","NOTED","NOVEL","NURSE",
+  "OCCUR","OCEAN","OFFER","OFTEN","ORDER","OTHER","OUGHT","PAINT","PANEL","PAPER",
+  "PARTY","PEACE","PETER","PHASE","PHONE","PHOTO","PIECE","PILOT","PITCH","PLACE",
+  "PLAIN","PLANE","PLANT","PLATE","POINT","POUND","POWER","PRESS","PRICE","PRIDE",
+  "PRIME","PRINT","PRIOR","PRIZE","PROOF","PROUD","PROVE","QUEEN","QUICK","QUIET",
+  "QUITE","RADIO","RAISE","RANGE","RAPID","RATIO","REACH","REACT","READY","REFER",
+  "RIGHT","RIVAL","RIVER","ROBIN","ROGER","ROMAN","ROUGH","ROUND","ROUTE","ROYAL",
+  "RURAL","SCALE","SCENE","SCOPE","SCORE","SENSE","SERVE","SEVEN","SHALL","SHAPE",
+  "SHARE","SHARP","SHEET","SHELF","SHELL","SHIFT","SHIRT","SHOCK","SHOOT","SHORT",
+  "SHOWN","SIGHT","SINCE","SIXTH","SIXTY","SIZED","SKILL","SLEEP","SLIDE","SMALL",
+  "SMART","SMILE","SMITH","SMOKE","SOLID","SOLVE","SORRY","SOUND","SOUTH","SPACE",
+  "SPARE","SPEAK","SPEED","SPEND","SPENT","SPLIT","SPOKE","SPORT","STAFF","STAGE",
+  "STAKE","STAND","START","STATE","STEAM","STEEL","STICK","STILL","STOCK","STONE",
+  "STOOD","STORE","STORM","STORY","STRIP","STUCK","STUDY","STUFF","STYLE","SUGAR",
+  "SUITE","SUPER","SWEET","TABLE","TAKEN","TASTE","TAXES","TEACH","TEETH","TERRY",
+  "TEXAS","THANK","THEFT","THEIR","THEME","THERE","THESE","THICK","THING","THINK",
+  "THIRD","THOSE","THREE","THREW","THROW","TIGHT","TIMES","TIRED","TITLE","TODAY",
+  "TOPIC","TOTAL","TOUCH","TOUGH","TOWER","TRACK","TRADE","TRAIN","TREAT","TREND",
+  "TRIAL","TRIED","TRIES","TRUCK","TRULY","TRUST","TRUTH","TWICE","UNDER","UNDUE",
+  "UNION","UNITY","UNTIL","UPPER","UPSET","URBAN","USAGE","USUAL","VALID","VALUE",
+  "VIDEO","VIRUS","VISIT","VITAL","VOICE","WASTE","WATCH","WATER","WHEEL","WHERE",
+  "WHICH","WHILE","WHITE","WHOLE","WHOSE","WOMAN","WOMEN","WORLD","WORRY","WORSE",
+  "WORST","WORTH","WOULD","WOUND","WRITE","WRONG","WROTE","YIELD","YOUNG","YOUTH",
+  "ASYNC","CACHE","FLASK","LINUX","PROXY","QUERY","REDIS","SHARD","SPARK","STACK",
+  "SWIFT","TOKEN","PIVOT","DEBUG","QUEUE","FETCH","PATCH","GRAPH","CRANE","SLATE"
+];
+const WORDLE_VALID_SET = new Set(WORDLE_ANSWERS);
+
+let wordleTarget = "", wordleGuesses = [], wordleCurrentGuess = "", wordleIsDaily = true, wordleGameOver = false;
+
+function getDailyWord() {
+  const d = new Date(), ds = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  let hash = 0;
+  for (let i = 0; i < ds.length; i++) { hash = (hash << 5) - hash + ds.charCodeAt(i); hash |= 0; }
+  return { word: WORDLE_ANSWERS[Math.abs(hash) % WORDLE_ANSWERS.length], key: ds };
+}
+
+function initWordle(isRandom = false) {
+  wordleIsDaily = !isRandom;
+  wordleGameOver = false;
+  wordleCurrentGuess = "";
+  wordleGuesses = [];
+  const db = document.getElementById('wordle-mode-daily'), rb = document.getElementById('wordle-mode-random');
+  if (db && rb) { db.classList.toggle('active', wordleIsDaily); rb.classList.toggle('active', !wordleIsDaily); }
+  const me = document.getElementById('wordle-msg'); if (me) me.textContent = '';
+
+  if (wordleIsDaily) {
+    const di = getDailyWord(); wordleTarget = di.word;
+    const sv = localStorage.getItem('mfdal_wordle_state');
+    if (sv) {
+      try {
+        const p = JSON.parse(sv);
+        if (p.key === di.key) {
+          wordleGuesses = Array.isArray(p.guesses) ? p.guesses : [];
+          wordleGameOver = Boolean(p.gameOver);
+        }
+      } catch (e) {}
+    }
+  } else {
+    wordleTarget = WORDLE_ANSWERS[Math.floor(Math.random() * WORDLE_ANSWERS.length)];
+  }
+  renderWordleBoard();
+  renderWordleKeyboard();
+  if (wordleGameOver && me) {
+    const won = wordleGuesses[wordleGuesses.length - 1] === wordleTarget;
+    me.textContent = won ? t('Splendid! Puzzle Solved!', 'Bravo ! Mot trouvé !') : `${t('Answer was', 'La réponse était')} : ${wordleTarget}`;
+  }
+}
+
+function restartWordle() {
+  if (wordleIsDaily) {
+    localStorage.removeItem('mfdal_wordle_state');
+    initWordle(false);
+  } else {
+    initWordle(true);
+  }
+}
+
+function saveWordleState() {
+  if (!wordleIsDaily) return;
+  const d = new Date(), ds = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  localStorage.setItem('mfdal_wordle_state', JSON.stringify({ key: ds, guesses: wordleGuesses, gameOver: wordleGameOver }));
+}
+
+function evaluateWordleGuess(guess, target) {
+  const res = Array(5).fill('absent'), tc = target.split(''), gc = guess.split(''), rem = {};
+  for (let i = 0; i < 5; i++) {
+    if (gc[i] === tc[i]) res[i] = 'correct';
+    else rem[tc[i]] = (rem[tc[i]] || 0) + 1;
+  }
+  for (let i = 0; i < 5; i++) {
+    if (res[i] !== 'correct' && rem[gc[i]] > 0) { res[i] = 'present'; rem[gc[i]]--; }
+  }
+  return res;
+}
+
+function renderWordleBoard() {
+  const board = document.getElementById('wordle-board'); if (!board) return;
+  board.innerHTML = '';
+  for (let r = 0; r < 6; r++) {
+    const row = document.createElement('div'); row.className = 'wordle-row';
+    const guess = wordleGuesses[r] || (r === wordleGuesses.length ? wordleCurrentGuess : "");
+    const fb = wordleGuesses[r] ? evaluateWordleGuess(guess, wordleTarget) : [];
+    for (let c = 0; c < 5; c++) {
+      const tile = document.createElement('div'); tile.className = 'wordle-tile';
+      const ch = guess[c] || ""; tile.textContent = ch;
+      if (ch) tile.classList.add('pop');
+      if (fb[c]) tile.classList.add(fb[c]);
+      row.appendChild(tile);
+    }
+    board.appendChild(row);
+  }
+}
+
+function renderWordleKeyboard() {
+  const kb = document.getElementById('wordle-keyboard'); if (!kb) return;
+  kb.innerHTML = '';
+  const rows = [["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["ENTER","Z","X","C","V","B","N","M","BACK"]];
+  const ls = {};
+  wordleGuesses.forEach(g => {
+    const fb = evaluateWordleGuess(g, wordleTarget);
+    for (let i = 0; i < 5; i++) {
+      const ch = g[i], f = fb[i];
+      if (f === 'correct') ls[ch] = 'correct';
+      else if (f === 'present' && ls[ch] !== 'correct') ls[ch] = 'present';
+      else if (f === 'absent' && !ls[ch]) ls[ch] = 'absent';
+    }
+  });
+  rows.forEach(row => {
+    const re = document.createElement('div'); re.className = 'wordle-kb-row';
+    row.forEach(key => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wordle-key';
+      btn.textContent = key === 'BACK' ? '⌫' : (key === 'ENTER' ? t('ENTER', 'ENTRÉE') : key);
+      if (key === 'ENTER' || key === 'BACK') btn.classList.add('wide');
+      if (ls[key]) btn.classList.add(ls[key]);
+      btn.addEventListener('click', () => handleWordleKey(key));
+      re.appendChild(btn);
+    });
+    kb.appendChild(re);
+  });
+}
+
+function handleWordleKey(key) {
+  if (wordleGameOver) return;
+  const me = document.getElementById('wordle-msg');
+  if (key === 'ENTER') {
+    if (wordleCurrentGuess.length < 5) {
+      if (me) me.textContent = t('Not enough letters', 'Pas assez de lettres');
+      setTimeout(() => { if (me && !wordleGameOver) me.textContent = ''; }, 1500);
+      return;
+    }
+    if (!WORDLE_VALID_SET.has(wordleCurrentGuess)) {
+      if (me) me.textContent = t('Not in word list', 'Mot non reconnu');
+      setTimeout(() => { if (me && !wordleGameOver) me.textContent = ''; }, 1500);
+      return;
+    }
+    wordleGuesses.push(wordleCurrentGuess);
+    const won = wordleCurrentGuess === wordleTarget;
+    if (won) {
+      wordleGameOver = true;
+      if (me) me.textContent = t('Splendid! You won! 🎉', 'Bravo ! Mot trouvé ! 🎉');
+    } else if (wordleGuesses.length === 6) {
+      wordleGameOver = true;
+      if (me) me.textContent = `${t('Game Over! Word was', 'Terminé ! Le mot était')} : ${wordleTarget}`;
+    }
+    wordleCurrentGuess = "";
+    saveWordleState();
+    renderWordleBoard();
+    renderWordleKeyboard();
+  } else if (key === 'BACK') {
+    if (wordleCurrentGuess.length > 0) {
+      wordleCurrentGuess = wordleCurrentGuess.slice(0, -1);
+      renderWordleBoard();
+    }
+  } else if (/^[A-Z]$/.test(key)) {
+    if (wordleCurrentGuess.length < 5) {
+      wordleCurrentGuess += key;
+      renderWordleBoard();
+    }
+  }
+}
+
+// ------------------------------------------
+// 2048 GAME ENGINE
+// ------------------------------------------
+let g2048Board = [];
+let g2048Score = 0;
+let g2048Best = 0;
+let g2048GameOver = false;
+let g2048Won = false;
+let g2048KeepPlaying = false;
+let g2048TouchStartX = 0;
+let g2048TouchStartY = 0;
+
+function init2048() {
+  try { g2048Best = parseInt(localStorage.getItem('mfdal_2048_best') || '0', 10) || 0; } catch (e) { g2048Best = 0; }
+  g2048Board = Array(4).fill(null).map(() => Array(4).fill(0));
+  g2048Score = 0;
+  g2048GameOver = false;
+  g2048Won = false;
+  g2048KeepPlaying = false;
+  spawn2048Tile();
+  spawn2048Tile();
+  hide2048Overlay();
+  render2048Board();
+  attach2048Touch();
+}
+
+function attach2048Touch() {
+  const boardEl = document.getElementById('g2048-board');
+  if (!boardEl || boardEl.dataset.touchBound) return;
+  boardEl.dataset.touchBound = '1';
+  boardEl.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    g2048TouchStartX = e.touches[0].clientX;
+    g2048TouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  boardEl.addEventListener('touchend', (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - g2048TouchStartX;
+    const dy = e.changedTouches[0].clientY - g2048TouchStartY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      move2048(dx > 0 ? 'right' : 'left');
+    } else {
+      move2048(dy > 0 ? 'down' : 'up');
+    }
+  }, { passive: true });
+}
+
+function spawn2048Tile() {
+  const empty = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (g2048Board[r][c] === 0) empty.push([r, c]);
+  if (empty.length === 0) return false;
+  const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+  g2048Board[r][c] = Math.random() < 0.9 ? 2 : 4;
+  return true;
+}
+
+function slideAndMerge2048Line(line) {
+  const nonZero = line.filter(v => v !== 0);
+  const merged = [];
+  let gained = 0;
+  let i = 0;
+  while (i < nonZero.length) {
+    if (i + 1 < nonZero.length && nonZero[i] === nonZero[i + 1]) {
+      const val = nonZero[i] * 2;
+      merged.push(val);
+      gained += val;
+      i += 2;
+    } else {
+      merged.push(nonZero[i]);
+      i += 1;
+    }
+  }
+  while (merged.length < 4) merged.push(0);
+  return { line: merged, gained };
+}
+
+function canMove2048() {
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (g2048Board[r][c] === 0) return true;
+      if (c + 1 < 4 && g2048Board[r][c] === g2048Board[r][c + 1]) return true;
+      if (r + 1 < 4 && g2048Board[r][c] === g2048Board[r + 1][c]) return true;
+    }
+  }
+  return false;
+}
+
+function move2048(dir) {
+  if (g2048GameOver) return;
+  if (g2048Won && !g2048KeepPlaying) return;
+
+  let moved = false;
+  let totalGained = 0;
+  const next = Array(4).fill(null).map(() => Array(4).fill(0));
+
+  for (let i = 0; i < 4; i++) {
+    let line = [];
+    for (let j = 0; j < 4; j++) {
+      if (dir === 'left') line.push(g2048Board[i][j]);
+      else if (dir === 'right') line.push(g2048Board[i][3 - j]);
+      else if (dir === 'up') line.push(g2048Board[j][i]);
+      else if (dir === 'down') line.push(g2048Board[3 - j][i]);
+    }
+    const { line: out, gained } = slideAndMerge2048Line(line);
+    totalGained += gained;
+    for (let j = 0; j < 4; j++) {
+      if (dir === 'left') { next[i][j] = out[j]; if (next[i][j] !== g2048Board[i][j]) moved = true; }
+      else if (dir === 'right') { next[i][3 - j] = out[j]; if (next[i][3 - j] !== g2048Board[i][3 - j]) moved = true; }
+      else if (dir === 'up') { next[j][i] = out[j]; if (next[j][i] !== g2048Board[j][i]) moved = true; }
+      else if (dir === 'down') { next[3 - j][i] = out[j]; if (next[3 - j][i] !== g2048Board[3 - j][i]) moved = true; }
+    }
+  }
+
+  if (!moved) return;
+
+  g2048Board = next;
+  g2048Score += totalGained;
+  if (g2048Score > g2048Best) {
+    g2048Best = g2048Score;
+    try { localStorage.setItem('mfdal_2048_best', String(g2048Best)); } catch (e) {}
+  }
+
+  spawn2048Tile();
+  render2048Board();
+
+  if (!g2048Won && !g2048KeepPlaying) {
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        if (g2048Board[r][c] === 2048) {
+          g2048Won = true;
+          show2048Overlay(
+            t('You reached 2048! 🎉', 'Vous avez atteint 2048 ! 🎉'),
+            true
+          );
+          return;
+        }
+      }
+    }
+  }
+
+  if (!canMove2048()) {
+    g2048GameOver = true;
+    show2048Overlay(t('Game Over!', 'Partie terminée !'), false);
+  }
+}
+
+function continue2048() {
+  g2048KeepPlaying = true;
+  hide2048Overlay();
+}
+
+function show2048Overlay(msg, isWin) {
+  const ov = document.getElementById('g2048-overlay');
+  const txt = document.getElementById('g2048-overlay-text');
+  const act = document.getElementById('g2048-overlay-actions');
+  if (!ov || !txt || !act) return;
+  txt.textContent = msg;
+  act.innerHTML = isWin
+    ? `<button class="g2048-restart-btn" onclick="continue2048()">${t('Keep Playing', 'Continuer')}</button>
+       <button class="g2048-restart-btn" onclick="init2048()">${t('New Game', 'Nouveau')}</button>`
+    : `<button class="g2048-restart-btn" onclick="init2048()">${t('Try Again', 'Rejouer')}</button>`;
+  ov.style.display = 'flex';
+}
+
+function hide2048Overlay() {
+  const ov = document.getElementById('g2048-overlay');
+  if (ov) ov.style.display = 'none';
+}
+
+function render2048Board() {
+  const boardEl = document.getElementById('g2048-board');
+  const scoreEl = document.getElementById('g2048-score');
+  const bestEl = document.getElementById('g2048-best');
+  if (scoreEl) scoreEl.textContent = String(g2048Score);
+  if (bestEl) bestEl.textContent = String(g2048Best);
+  if (!boardEl) return;
+
+  boardEl.innerHTML = '';
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const val = g2048Board[r][c];
+      const cell = document.createElement('div');
+      cell.className = 'g2048-cell' + (val > 0 ? ` tile-${val > 2048 ? 'super' : val}` : '');
+      cell.textContent = val > 0 ? String(val) : '';
+      boardEl.appendChild(cell);
+    }
+  }
 }
